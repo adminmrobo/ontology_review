@@ -467,6 +467,72 @@
    }
   },
   {
+   "id": "lab:concept/ontology-field",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지의 분야",
+    "en": "Field in an ontology"
+   },
+   "page": "index",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "개념이 속한 주제의 자리. 연구실 지도에서는 학술표준분류 중분류를 쓰며, 분야끼리는 위아래가 없다."
+   }
+  },
+  {
+   "id": "lab:concept/ontology-viewpoint",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지의 관점",
+    "en": "Viewpoint in an ontology"
+   },
+   "page": "index",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "같은 개념을 두고 무엇을 묻는지. 수식·측정·절차·제도·역사처럼 설명하는 시각을 말한다."
+   }
+  },
+  {
+   "id": "lab:concept/ontology-passage",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지의 통로",
+    "en": "Passage between fields"
+   },
+   "page": "index",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "여러 분야가 함께 가진 개념. 한 분야의 질문이 다른 분야로 건너가는 자리가 된다."
+   }
+  },
+  {
    "id": "lab:concept/context-graph",
    "type": "Concept",
    "label": {
@@ -869,6 +935,34 @@
    "p": "lab:supports",
    "o": "lab:method/answer-table",
    "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:partOf",
+   "o": "lab:concept/ontology",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-viewpoint",
+   "p": "lab:partOf",
+   "o": "lab:concept/ontology",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/ontology-viewpoint",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/ontology-passage",
+   "anchor": "#fields",
    "confidence": "high"
   },
   {

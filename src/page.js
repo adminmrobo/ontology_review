@@ -5,6 +5,7 @@ var QUIZ={
 4:{q:'AI 초안을 볼 때 가장 알맞은 방법은 무엇일까요?',o:['점선부터 보고 실선도 확인한다','실선은 믿고 넘어간다','점선은 모두 지운다'],a:0,why:'점선이 더 위험하지만, 이 실험에서는 실선에도 틀린 줄이 하나 있었습니다.'},
 5:{q:'그래프에서 아무것과도 이어지지 않은 점은 무슨 신호일까요?',o:['가장 중요한 개념','아직 적지 않은 지식','지워야 할 오류'],a:1,why:'빠진 줄이 있다는 신호입니다. 지우기 전에 이을 곳이 있는지 먼저 봅니다.'},
 6:{q:'재료 하나의 묶음이 바뀌었습니다. 온톨로지에서는 몇 줄을 고칠까요?',o:['그 재료가 든 메뉴 수만큼','질문 수만큼','한 줄'],a:2,why:'재료와 묶음 사이의 한 줄만 고치면 메뉴의 답은 추론으로 따라 바뀝니다.'},
+8:{q:'구매 부서와 주방 부서가 함께 쓰는 ‘우유’처럼, 여러 분야를 잇는 개념을 무엇이라고 불렀나요?',o:['관점','통로','역량 질문'],a:1,why:'통로입니다. 관점은 같은 개념을 두고 무엇을 묻는지를 말합니다.'},
 7:{q:'“오늘 두유 품절”은 어디에 두는 것이 알맞을까요?',o:['“두유 — 종류이다 — 식물성 음료” 줄을 지운다','지금 상황을 담는 맥락에 둔다','메뉴판에서 두유라떼를 영영 뺀다'],a:1,why:'오늘만 맞는 사실이라 맥락에 둡니다. 두유가 식물성 음료라는 지식은 품절이어도 그대로입니다.'}};
 (function(){
 'use strict';
@@ -136,7 +137,10 @@ function draw5(){[].forEach.call($('p5q').querySelectorAll('button'),function(b)
   if(q5==='gap'){var is=names.filter(function(n){return !D[n];});hn=function(n){return has(is,n);};he=function(){return false;};msg='“비어 있는 곳은?” → '+is.join(', ')+'. 재료를 아직 적지 않았습니다.';}
   svg($('g5'),P5,baseL,{color:col,hiN:hn,hiE:he});T('p5msg',msg);}
 $('p5q').onclick=function(e){var b=e.target.closest('button');if(!b)return;q5=b.dataset.q;draw5();};
-$('g5').onclick=function(e){var g=e.target.closest('.nd');if(!g)return;q5='near';s5=g.dataset.n;draw5();};draw5();
+var t5=0;function stop5(){clearInterval(t5);t5=0;$('p5auto').textContent='▶ 다섯 질문 차례로 보기';}
+on('p5auto',function(){if(t5){stop5();return;}var k=0;q5=Q5[0][0];draw5();$('p5auto').textContent='❚❚ 멈춤';t5=setInterval(function(){k++;if(k>=Q5.length){stop5();return;}q5=Q5[k][0];draw5();},3200);});
+$('p5q').addEventListener('click',function(){if(t5)stop5();});
+$('g5').onclick=function(e){if(t5)stop5();var g=e.target.closest('.nd');if(!g)return;q5='near';s5=g.dataset.n;draw5();};draw5();
 
 /* ── 실험 6: 조건과 이어진 점만 남긴다(맥락 그래프) ── */
 var C7=[['유제품은 안 마셔요','kind',DAIRY],['카페인도 피해요','kind','카페인 재료'],['오늘 두유 품절','out','두유'],['오늘 캐모마일 품절','out','캐모마일']],c7={0:1};

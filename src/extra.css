@@ -27,3 +27,16 @@
 @media (max-width:600px){.cover .frame{aspect-ratio:4/3}}
 .cover .crew img{border-radius:12px;border:2px solid #fff;box-shadow:0 1px 3px rgba(22,33,43,.35);background:#fff}
 .cast img{border-radius:12px}.mathq .who img,.duel .head img{border-radius:10px}
+.abox{border:1px solid #b9cdf3;border-radius:14px;background:linear-gradient(180deg,#fff,#f8fafe);padding:14px 16px;margin:16px 0}
+.abox .ah{font-weight:700;font-size:14.5px;color:var(--info);margin-bottom:6px}
+.abox svg{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.abox svg text{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+.acap{margin:8px auto 10px;max-width:640px;min-height:58px}
+.acap>b:first-child{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--info);color:#fff;font-size:13px;margin-right:4px}
+.actl{display:flex;gap:12px;align-items:center;max-width:640px;margin:0 auto}
+.adots{display:flex;gap:6px}
+.adots button{width:32px;height:32px;border-radius:50%;border:1px solid var(--rule);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--muted)}
+.adots button[aria-pressed=true]{background:var(--info);border-color:var(--info);color:#fff}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media (max-width:860px){.agrid{grid-template-columns:1fr;gap:0}}
+@media (max-width:460px){.abox{padding:12px 10px}}
