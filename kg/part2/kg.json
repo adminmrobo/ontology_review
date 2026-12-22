@@ -1,0 +1,379 @@
+{
+ "version": "1.0",
+ "page": "part2",
+ "nodes": [
+  {
+   "id": "lab:concept/ontology",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지",
+    "en": "Ontology"
+   },
+   "page": "part2",
+   "anchor": "#start",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "무엇이 어느 묶음에 속하고 서로 어떤 사이인지를 사람과 컴퓨터가 같은 뜻으로 읽게 적어 둔 약속."
+   }
+  },
+  {
+   "id": "lab:concept/knowledge-graph",
+   "type": "Concept",
+   "label": {
+    "ko": "지식 그래프",
+    "en": "Knowledge graph"
+   },
+   "page": "part2",
+   "anchor": "#start",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "온톨로지의 약속에 맞춰 실제 사실을 점과 선으로 채운 것."
+   }
+  },
+  {
+   "id": "lab:concept/ontology-field",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지의 분야",
+    "en": "Field in an ontology"
+   },
+   "page": "part2",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "개념이 속한 주제의 자리. 연구실 지도에서는 학술표준분류 중분류를 쓰며, 분야끼리는 위아래가 없다."
+   },
+   "source": [
+    {
+     "ref": "ahnboatring2026",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:concept/ontology-viewpoint",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지의 관점",
+    "en": "Viewpoint in an ontology"
+   },
+   "page": "part2",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "같은 개념을 두고 무엇을 묻는지. 수식·측정·절차·제도·역사처럼 설명하는 시각을 말한다."
+   },
+   "source": [
+    {
+     "ref": "ahnboatring2026",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:concept/ontology-passage",
+   "type": "Concept",
+   "label": {
+    "ko": "온톨로지의 통로",
+    "en": "Passage between fields"
+   },
+   "page": "part2",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "여러 분야가 함께 가진 개념. 한 분야의 질문이 다른 분야로 건너가는 자리가 된다."
+   },
+   "source": [
+    {
+     "ref": "ahnboatring2026",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/same-name-not-same",
+   "type": "Claim",
+   "label": {
+    "ko": "이름이 같다고 같은 것은 아니다",
+    "en": "Same name is not same thing"
+   },
+   "page": "part2",
+   "anchor": "#fields",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "통로 후보 네 쌍 중 이름이 같은 세 쌍을 이으면 맞는 것은 하나뿐이었다. 설명용 예시."
+   }
+  },
+  {
+   "id": "lab:concept/context-graph",
+   "type": "Concept",
+   "label": {
+    "ko": "맥락 그래프",
+    "en": "Context graph"
+   },
+   "page": "part2",
+   "anchor": "#next",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "전체 지식 가운데 지금 이 일에 필요한 부분과 지금 상황만 골라낸 그래프. 업계에서 쓰는 설명용 이름이다."
+   },
+   "source": [
+    {
+     "ref": "ahnboatmap2026",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:concept/procedural-graph",
+   "type": "Concept",
+   "label": {
+    "ko": "절차 그래프",
+    "en": "Procedural graph"
+   },
+   "page": "part2",
+   "anchor": "#next",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "다음에 무엇을 할지 순서를 담은 그래프. 업계에서 쓰는 설명용 이름이다."
+   },
+   "source": [
+    {
+     "ref": "ahnboatmap2026",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:concept/agent",
+   "type": "Concept",
+   "label": {
+    "ko": "AI 에이전트",
+    "en": "AI agent"
+   },
+   "page": "part2",
+   "anchor": "#next",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "LLM이 도구를 골라 부르며 여러 단계로 일하는 프로그램."
+   }
+  },
+  {
+   "id": "lab:work/ahnboatmap2026",
+   "type": "Work",
+   "label": {
+    "ko": "분야별 온톨로지 지도",
+    "en": "분야별 온톨로지 지도"
+   },
+   "page": "part2",
+   "anchor": "#refs",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "AHNBOAT LAB (2026)."
+   }
+  },
+  {
+   "id": "lab:work/ahnboatring2026",
+   "type": "Work",
+   "label": {
+    "ko": "분야 원형 온톨로지 보기",
+    "en": "분야 원형 온톨로지 보기"
+   },
+   "page": "part2",
+   "anchor": "#refs",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "ahnboat lab 연구실 도구함 (2026)."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:partOf",
+   "o": "lab:concept/ontology",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-viewpoint",
+   "p": "lab:partOf",
+   "o": "lab:concept/ontology",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/ontology-viewpoint",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/ontology-passage",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/same-name-not-same",
+   "p": "lab:supports",
+   "o": "lab:concept/ontology-passage",
+   "anchor": "#fields",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/knowledge-graph",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/context-graph",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/context-graph",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/procedural-graph",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/context-graph",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/agent",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/procedural-graph",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/agent",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/context-graph",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahnboatmap2026",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/procedural-graph",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahnboatmap2026",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-field",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahnboatring2026",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-viewpoint",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahnboatring2026",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/ontology-passage",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahnboatring2026",
+   "anchor": "#sum",
+   "confidence": "high"
+  }
+ ],
+ "topicLabels": {}
+}

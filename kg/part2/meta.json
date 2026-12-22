@@ -1,0 +1,42 @@
+{
+ "title": "메모가 지도가 되면 — 분야, 통로, 그리고 AI",
+ "number": "온톨로지 편 · 입문 2편",
+ "series": "자연어 분석과 LLM 연구실",
+ "about": [
+  "lab:concept/ontology-field",
+  "lab:concept/ontology-passage",
+  "lab:concept/context-graph",
+  "lab:concept/procedural-graph"
+ ],
+ "basedOn": [
+  "ahnboatmap2026",
+  "ahnboatring2026"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-23",
+ "version": "2.0",
+ "language": [
+  "ko"
+ ],
+ "license": "CC BY-NC 4.0",
+ "url": "https://adminmrobo.github.io/ontology_review/part2.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "explainer",
+ "seeAlso": "https://adminmrobo.github.io/ontology_review/index.html",
+ "domain": [
+  "ai"
+ ],
+ "suggestedCitation": "안상선 (2026). 메모가 지도가 되면 — 분야, 통로, 그리고 AI. 자연어 분석과 LLM 연구실 · 온톨로지 편 · 입문 2편, v2.0."
+}

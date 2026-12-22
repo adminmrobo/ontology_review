@@ -1,6 +1,6 @@
 {
  "title": "카페 메뉴판으로 만드는 첫 온톨로지",
- "number": "온톨로지 편 · 입문",
+ "number": "온톨로지 편 · 입문 1편",
  "series": "자연어 분석과 LLM 연구실",
  "about": [
   "lab:concept/ontology",
@@ -28,7 +28,7 @@
   }
  ],
  "date": "2026-12-23",
- "version": "1.3",
+ "version": "2.0",
  "language": [
   "ko"
  ],
@@ -36,9 +36,9 @@
  "url": "https://adminmrobo.github.io/ontology_review/",
  "registry": "KG_00_registry 0.2",
  "learningResourceType": "explainer",
- "seeAlso": "https://adminmrobo.github.io/ontology_kg_vfx/",
+ "seeAlso": "https://adminmrobo.github.io/ontology_review/part2.html",
  "domain": [
   "ai"
  ],
- "suggestedCitation": "안상선 (2026). 카페 메뉴판으로 만드는 첫 온톨로지. 자연어 분석과 LLM 연구실 · 온톨로지 편, v1.3."
+ "suggestedCitation": "안상선 (2026). 카페 메뉴판으로 만드는 첫 온톨로지. 자연어 분석과 LLM 연구실 · 온톨로지 편 · 입문 1편, v2.0."
 }

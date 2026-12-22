@@ -1,16 +1,16 @@
 <nav class="top" aria-label="이 페이지 목차"><div class="wrap"><b>자연어 분석과 LLM 연구실</b>
-<a href="#start">3줄 요약</a><a href="#lv1">① 묶음</a><a href="#lv2">② 한 줄</a><a href="#lv3">③ 알아내기</a><a href="#lv4">④ AI 초안</a><a href="#lv5">⑤ 읽기</a><a href="#duel">대결</a><a href="#fields">큰 지도</a><a href="#next">그다음</a><a href="#sum">정리</a><a href="#mine">내 것 만들기</a><a href="#kg">지식 색인</a></div></nav>
+<a href="#start">3줄 요약</a><a href="#lv1">① 묶음</a><a href="#lv2">② 한 줄</a><a href="#lv3">③ 알아내기</a><a href="#lv4">④ AI 초안</a><a href="#lv5">⑤ 읽기</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#mine">내 것 만들기</a><a href="part2.html">2편 →</a><a href="#kg">지식 색인</a></div></nav>
 <div id="prog"></div>
 <div id="tip" role="tooltip"></div>
 <div class="cover" id="cover"><div class="frame">
 <canvas id="cvCover" role="img" aria-label="표지 — 카페 카운터 위 커피잔에서 올라온 김이 점과 선으로 된 지도로 바뀐다"></canvas>
-<div class="ctitle"><small>자연어 분석과 LLM 연구실 · 온톨로지 편 · 입문</small><b>카페 메뉴판으로<br>만드는 첫 온톨로지</b></div>
+<div class="ctitle"><small>자연어 분석과 LLM 연구실 · 온톨로지 편 · 입문 1편</small><b>카페 메뉴판으로<br>만드는 첫 온톨로지</b></div>
 <div class="crew"><img data-s="doc_e08" alt="박사"><img data-s="asst_e01" alt="조수 하루"><img data-s="fly_e09" alt="초파리 연구원"><img data-s="robo_e13" alt="주판봇"></div>
 </div></div>
 
 <div class="wrap">
 <header class="hero" id="top">
-<div class="kicker">자연어 분석과 LLM 연구실 · 온톨로지 · 처음 오신 분을 위한 입문</div>
+<div class="kicker">자연어 분석과 LLM 연구실 · 온톨로지 · 처음 오신 분을 위한 입문 · 1편</div>
 <h1>카페 메뉴판으로 만드는 첫 온톨로지</h1>
 <p class="q">“우유가 든 걸 안 마시는데, 뭘 시키면 될까요?” 이 질문 하나에 컴퓨터가 답하게 해 봅니다.</p>
 <p>온톨로지라는 말은 어렵게 들립니다. 하지만 하는 일은 메뉴판 옆에 메모를 붙이는 것과 비슷합니다. “라떼에는 우유가 들어간다”, “우유는 유제품이다”처럼 짧은 줄을 적어 두면, 적지 않은 것까지 알아낼 수 있습니다. 이 페이지에서는 작은 카페 하나를 놓고 다섯 단계로 직접 만들어 봅니다.</p>
@@ -316,58 +316,6 @@
 <div class="quiz" data-q="6"></div>
 </section>
 
-<section id="fields" class="lv">
-<h2>지도가 커지면 — 분야, 관점, 통로</h2>
-@doc:e07|카페가 커져서 주방, 구매, 위생 부서가 생겼습니다. 우유 이야기는 어느 부서의 것일까요?
-<div id="an7"></div>
-<div class="steps">
-<div><b style="color:var(--info)">분야 — 어디 이야기인가</b>주방, 구매, 위생처럼 주제가 다른 자리입니다. 서로 위아래가 없습니다.</div>
-<div><b style="color:var(--stain)">관점 — 무엇을 묻는가</b>같은 우유를 두고 쓰임, 값, 보관을 묻습니다. 관점을 바꾸면 같은 것에서 새로운 답이 나옵니다.</div>
-<div><b style="color:var(--amber)">통로 — 어디서 만나는가</b>여러 분야가 함께 가진 개념입니다. 통로가 있어야 한 분야의 질문이 다른 분야로 건너갑니다.</div>
-</div>
-<div class="talk">
-@robo:e16|이름이 같으면 전부 통로죠! 자동으로 다 합칠게요!
-@fly:e07|‘배’는 과일일까, 타는 배일까? 이름이 같다고 같은 것은 아니야. 후보로 두고 사람이 봐야 해.
-</div>
-<h3>실제 지도로 보기</h3>
-<p>이 연구실의 해설 글에서 모은 개념도 같은 방식으로 정리해 두었습니다. 카페의 부서 대신 컴퓨터학, 통계학 같은 학문 분야를 둥글게 놓고, 함께 가진 개념을 띠로 이었습니다.</p>
-<div class="agrid"><div id="an8"></div><div id="an9"></div></div>
-<p class="foot">숫자는 <a href="https://adminmrobo.github.io/ahnboat_ontology_feed/layers/">분야 원형 온톨로지 보기</a>의 2026-12-23 데이터입니다. 여러 분야에 든 개념은 분야마다 한 번씩 세었으므로, 분야별 수를 더하면 전체보다 큽니다. 분야는 학술표준분류 중분류를 따르고, 일부 개념의 분야는 이웃 개념으로 추정했습니다. 관점은 규칙으로 자동으로 붙인 것이라 틀릴 수 있고, 한 개념에 여러 관점이 붙기도 하며, 관점이 없는 개념도 있습니다.</p>
-<div class="reco"><b>직접 돌려 보기:</b> <a href="https://adminmrobo.github.io/ahnboat_ontology_feed/layers/">분야 원형 온톨로지 보기</a>에서 분야 하나를 눌러 보세요. 그 분야가 어느 분야와 통로를 가장 많이 가졌는지 나옵니다.</div>
-<div class="quiz" data-q="8"></div>
-</section>
-
-<section id="next" class="lv">
-<h2>그다음 이야기 — 이 메모로 AI가 무엇을 하나</h2>
-@asst:e09|메모도 만들고 그림도 읽었는데, 그래서 이걸로 AI가 뭘 하는 거예요?
-<p>AI가 일을 도우려면 사실만으로는 부족합니다. <b>지금 이 손님</b>에게 필요한 것만 골라내고, <b>다음에 무엇을 할지</b> 알아야 합니다. 업계에서는 그래프를 지식·맥락·절차 셋으로 나눠 설명하곤 합니다. 앞에 온톨로지를, 뒤에 실제로 움직이는 AI를 붙이면 다섯 층이 됩니다.</p>
-<div id="an10"></div>
-<details><summary>표로 보기 (눌러서 펼치기)</summary><div class="tw"><table class="tb cmp"><tr><th>층</th><th>묻는 것</th><th>우리 카페에서는</th><th>이 페이지에서</th></tr>
-<tr><td>온톨로지</td><td>무엇이 어떤 종류인가</td><td>“들어간다”, “종류이다”라는 약속</td><td>①②단계</td></tr>
-<tr><td>지식 그래프</td><td>무엇이 참인가</td><td>카페라떼에 우유가 들어간다</td><td>②~⑤단계</td></tr>
-<tr><td>맥락 그래프</td><td>지금 무엇이 중요한가</td><td>이 손님은 유제품을 안 마신다. 오늘 두유는 품절이다</td><td>아래 실험 6</td></tr>
-<tr><td>절차 그래프</td><td>다음에 무엇을 하나</td><td>조건 묻기 → 모르는 것 확인하기 → 권하기 → 주문받기</td><td>이야기로만</td></tr>
-<tr><td>에이전트와 기록</td><td>움직이고, 적고, 고친다</td><td>주문을 돕고, 틀린 답을 적어 두었다가 메모를 고친다</td><td>이야기로만</td></tr></table></div></details>
-<div class="talk">
-@robo:e12|AI에게 메뉴 전체를 다 보여 주면 되죠! 많을수록 똑똑해져요!
-@fly:e07|두유가 품절인 건 메모 어디에도 없어. 지금 상황을 골라 넣어 봐.
-</div>
-<div class="panel" id="p7"><div class="ptitle">실험 6 · 이 손님에게 필요한 것만 남기기</div>
-<div class="ctrl"><div class="group" id="p7c"></div></div>
-<div class="gbox"><svg id="g7" viewBox="0 0 640 430" role="img" aria-label="예시 카페 그림에서 고른 조건과 이어진 점만 밝아진다"></svg></div>
-<div class="kpis k3"><div class="kpi m"><b id="p7n">20</b><span>밝아진 점 (전체 20)</span></div><div class="kpi g"><b id="p7ok">0</b><span>권할 메뉴</span></div><div class="kpi a"><b id="p7q">0</b><span>주방에 물어볼 메뉴</span></div></div>
-<div class="insight" aria-live="polite"><p id="p7msg"></p></div>
-</div>
-<div class="explain"><h4>풀이</h4><ol>
-<li>“유제품은 안 마셔요”는 이미 적어 둔 묶음에 닿는 조건이고, “두유 품절”은 오늘만 맞는 사실입니다. 오래가는 지식과 지금의 상황을 나눠 두면, 품절이 풀렸을 때 메모를 고치지 않아도 됩니다.</li>
-<li>밝아진 점은 “왜 이 메뉴를 뺐는지”의 근거입니다. AI에게 전체를 다 주는 대신 이 부분만 주면, 읽을 양이 줄고 근거를 되짚기도 쉽습니다.</li>
-<li>해석: 회사에서도 전체 지식은 하나로 두고, 고객 문의가 들어올 때마다 그 고객과 상품에 닿는 부분만 골라 씁니다.</li>
-</ol></div>
-<p class="foot">지식·맥락·절차 세 그래프로 나누는 틀은 Rakesh Gohel의 링크드인 게시물 “Knowledge Graph. Context Graph. Procedural Graph.”에서 빌려 왔고, 앞뒤의 두 층은 분야별 온톨로지 지도의 설명을 따라 붙였습니다. 맥락 그래프와 절차 그래프는 정립된 학술 용어라기보다 업계에서 쓰는 설명용 이름입니다.</p>
-<div class="reco"><b>더 큰 지도로:</b> 점 20개가 익숙해졌다면 개념 8,000여 개를 이은 연구실의 <a href="https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html">분야별 온톨로지 지도</a>를 열어 보세요. 점 하나를 누르면 이웃만 밝아집니다. 방금 해 본 것과 같은 방식입니다.</div>
-<div class="quiz" data-q="7"></div>
-</section>
-
 <section id="sum" class="lv">
 <h2>정리</h2>
 <div class="tw"><table class="tb cmp">
@@ -387,7 +335,8 @@
 <tr><td>유제품이 든 메뉴는?</td><td>베어링이 멈추면 영향받는 설비는?</td><td>수신상품에 가입한 고객은?</td></tr></table></div>
 <h3>비유의 한계</h3>
 <p>카페 예시는 관계가 두 가지뿐이고 “늘 맞는 규칙”만 썼습니다. 현실에는 “진동이 크면 대개 베어링 문제”처럼 대체로만 맞는 관계가 많습니다. 그런 줄에는 규칙이 아니라 확률을 붙여 적습니다. 예를 들어 펌프가 회전기기라는 건 약속이지만, “펌프는 모터로 돌아간다”는 엔진으로 돌리는 펌프도 있으니 늘 맞는 말이 아닙니다.</p>
-<div class="memo9"><b>이어 읽기</b> — 왜 요즘 다시 주목받는지는 <a href="https://adminmrobo.github.io/ontology_trend_report/">왜 지금 온톨로지인가</a>, 그림으로 그리는 법은 <a href="https://adminmrobo.github.io/ontology_kg_vfx/">온톨로지를 VFX로 그리면</a>, 큰 지도를 뜯어보는 법은 <a href="https://adminmrobo.github.io/ontology_second_barin_os/">두 번째 뇌의 지도를 뜯어보면</a>에서 이어집니다. 연구실 전체 개념은 <a href="https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html">분야별 온톨로지 지도</a>에서 볼 수 있습니다.</div>
+<div class="reco"><b>2편으로:</b> 카페가 커져 부서가 생기면 메모는 어떻게 될까요? 그리고 이 메모로 AI는 무엇을 할까요? <a href="part2.html">메모가 지도가 되면 — 분야, 통로, 그리고 AI</a>에서 이어집니다.</div>
+<div class="memo9"><b>더 읽을거리</b> — 왜 요즘 다시 주목받는지는 <a href="https://adminmrobo.github.io/ontology_trend_report/">왜 지금 온톨로지인가</a>, 그림으로 그리는 법은 <a href="https://adminmrobo.github.io/ontology_kg_vfx/">온톨로지를 VFX로 그리면</a>, 큰 지도를 뜯어보는 법은 <a href="https://adminmrobo.github.io/ontology_second_barin_os/">두 번째 뇌의 지도를 뜯어보면</a>에서 이어집니다. 연구실 전체 개념은 <a href="https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html">분야별 온톨로지 지도</a>에서 볼 수 있습니다.</div>
 </section>
 
 <section id="mine" class="lv">
@@ -417,6 +366,6 @@
 @robo:e14|작은 가게는 제 정답표가 이겼는데, 가게가 커지니 온톨로지가 훨씬 적게 적네요.
 @fly:e16|작을 땐 표로 충분해. 질문이 늘기 시작하면 그때 옮기면 돼.
 @asst:e01|손님께 두유라떼, 아메리카노, 캐모마일차를 권해 드렸어요. 왜 되는지도 설명할 수 있었고요!
-@doc:e01|그게 오늘의 전부입니다. 질문 하나, 짧은 줄 몇 개, 그리고 확인. 다음엔 여러분 분야의 질문을 들고 오세요.
+@doc:e01|그게 오늘의 전부입니다. 질문 하나, 짧은 줄 몇 개, 그리고 확인. <a href="part2.html">2편</a>에서는 카페에 부서가 생기고 AI가 들어옵니다.
 </section>
 </div>

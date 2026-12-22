@@ -11,7 +11,7 @@ var QUIZ={
 'use strict';
 var $=function(i){return document.getElementById(i);}, esc=LAB.esc;
 LAB.quiz(QUIZ);
-function T(id,s){$(id).textContent=s;}
+function T(id,s){var e=$(id);if(e)e.textContent=s;}
 function on(id,f){$(id).onclick=f;}
 function has(a,x){return a.indexOf(x)>=0;}
 // 받침에 따라 조사 고르기
@@ -48,6 +48,8 @@ function svg(el,P,E,opt){opt=opt||{};var C=opt.color||function(){return '#1e55c8
   Object.keys(P).forEach(function(n){var p=P[n],hot=hiN&&hiN(n),dim=(hiN||hiE)&&!hot,w=wd(n);
     h+='<g class="nd" data-n="'+esc(n)+'" opacity="'+(dim?.38:1)+'"><rect x="'+(p[0]-w/2).toFixed(1)+'" y="'+(p[1]-14)+'" width="'+w+'" height="28" rx="14" fill="'+(hot?'#fdf3e1':'#fff')+'" stroke="'+C(n)+'" stroke-width="'+(hot?3.5:2)+'"/><text x="'+p[0].toFixed(1)+'" y="'+(p[1]+5)+'" text-anchor="middle">'+esc(n)+'</text></g>';});
   el.innerHTML=h;}
+var P5={};
+Object.keys(MENU).forEach(function(n,i){P5[n]=[72,28+i*53];});Object.keys(KIND).forEach(function(n,i){P5[n]=[270,42+i*57];});GROUPS.forEach(function(n,i){P5[n]=[448,70+[0,2,1,3][i]*92];});P5['재료']=[590,205];
 function col(n){return MENU[n]||n==='귀리라떼'?'#c42a6e':KIND[n]?'#1e55c8':'#13733a';}
 
 /* ── 실험 1 ── */
@@ -126,8 +128,7 @@ function cycle(N,E){var A={},st={},r=null;N.forEach(function(n){A[n]=[];});E.for
   N.forEach(function(n){if(!st[n]&&!r)f(n,[]);});return r;}
 
 /* ── 실험 5 ── */
-var P5={},Q5=[['near','1 이웃'],['path','2 길'],['hub','3 중심'],['bridge','4 다리'],['gap','5 빈 곳']],q5='near',s5='유제품';
-Object.keys(MENU).forEach(function(n,i){P5[n]=[72,28+i*53];});Object.keys(KIND).forEach(function(n,i){P5[n]=[270,42+i*57];});GROUPS.forEach(function(n,i){P5[n]=[448,70+[0,2,1,3][i]*92];});P5['재료']=[590,205];
+var Q5=[['near','1 이웃'],['path','2 길'],['hub','3 중심'],['bridge','4 다리'],['gap','5 빈 곳']],q5='near',s5='유제품';
 $('p5q').innerHTML='<span class="glabel">질문</span>'+Q5.map(function(q){return '<button class="bt" data-q="'+q[0]+'">'+q[1]+'</button>';}).join('');
 function draw5(){[].forEach.call($('p5q').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.q===q5);});var hn,he,msg,D=deg(names,baseL);
   if(q5==='near'){var nb=[];baseL.forEach(function(e){if(e[0]===s5)nb.push(e[2]);if(e[2]===s5)nb.push(e[0]);});hn=function(n){return n===s5||has(nb,n);};he=function(e){return e[0]===s5||e[2]===s5;};msg='“'+jo(s5,'은','는')+' 무엇과 이어졌나?” → '+(nb.length?nb.join(', ')+' ('+nb.length+'개)':'아무것과도 이어지지 않았습니다');}
@@ -142,7 +143,15 @@ on('p5auto',function(){if(t5){stop5();return;}var k=0;q5=Q5[0][0];draw5();$('p5a
 $('p5q').addEventListener('click',function(){if(t5)stop5();});
 $('g5').onclick=function(e){if(t5)stop5();var g=e.target.closest('.nd');if(!g)return;q5='near';s5=g.dataset.n;draw5();};draw5();
 
-/* ── 실험 6: 조건과 이어진 점만 남긴다(맥락 그래프) ── */
+/* ── 2편 실험 1: 통로 후보를 사람이 가려낸다 ── */
+var D8=[['주방의 ‘우유’','구매의 ‘우유’',1,'같은 우유입니다. 이으면 값과 메뉴가 연결됩니다.',1],['주방의 ‘차’ (마시는 차)','배송의 ‘차’ (트럭)',0,'이름만 같습니다. 이으면 트럭이 메뉴에 들어갑니다.',1],['주방의 ‘콜드브루’','구매의 ‘더치커피’',1,'이 카페에서는 같은 커피를 두 이름으로 부릅니다. 이름이 달라도 이어야 합니다.',0],['주방의 ‘크림’ (생크림)','위생의 ‘크림’ (손에 바르는 크림)',0,'이름만 같습니다. 섞이면 위험한 답이 나옵니다.',1]],a8={};
+function draw8(m){$('p8list').innerHTML=D8.map(function(d,i){var c=a8[i];return '<div class="row1"><b>'+d[0]+' — '+d[1]+'</b><span class="group">'+[1,0].map(function(x){return '<button class="bt'+(c===x?(x===d[2]?' good':' bad'):'')+'" data-i="'+i+'" data-x="'+x+'" aria-pressed="'+(c===x)+'">'+(x?'잇는다':'떼어 둔다')+'</button>';}).join('')+'</span>'+(c==null?'':'<span class="r">'+(c===d[2]?'좋아요. ':'다시 볼까요? ')+d[3]+'</span>')+'</div>';}).join('');
+  var k=Object.keys(a8),ok=k.filter(function(i){return a8[i]===D8[i][2];}).length;T('p8msg',m||(k.length<4?'이름이 아니라 정체를 떠올려 보세요.':ok===4?'네 쌍 모두 가려냈습니다. 진짜 통로는 우유와 콜드브루, 두 개입니다.':ok+'쌍이 맞았습니다. 빨간 버튼을 다시 골라 보세요.'));}
+$('p8list').onclick=function(e){var b=e.target.closest('button');if(!b)return;a8[b.dataset.i]=+b.dataset.x;draw8();};
+on('p8bot',function(){D8.forEach(function(d,i){a8[i]=d[4];});draw8('이름이 같은 세 쌍을 이었지만 맞은 건 우유 하나입니다. 이름이 다른 콜드브루와 더치커피는 놓쳤습니다.');});
+on('p8reset',function(){a8={};draw8();});draw8();
+
+/* ── 2편 실험 2: 조건과 이어진 점만 남긴다(맥락 그래프) ── */
 var C7=[['유제품은 안 마셔요','kind',DAIRY],['카페인도 피해요','kind','카페인 재료'],['오늘 두유 품절','out','두유'],['오늘 캐모마일 품절','out','캐모마일']],c7={0:1};
 $('p7c').innerHTML='<span class="glabel">지금 상황</span>'+C7.map(function(c,i){return '<button class="bt" data-i="'+i+'">'+c[0]+'</button>';}).join('');
 function draw7(){var on7=C7.filter(function(c,i){return c7[i];}),keep=[],put=function(n){if(!has(keep,n))keep.push(n);},ok=[],ask=[],no=[];
@@ -192,14 +201,18 @@ drawMine();
 
 /* ── 표지: 커피잔의 김이 지도가 된다 ── */
 var NET=[[.62,.42,'#c42a6e'],[.70,.30,'#1e55c8'],[.79,.38,'#1e55c8'],[.74,.16,'#13733a'],[.86,.22,'#13733a'],[.92,.36,'#a35c00'],[.60,.22,'#a35c00'],[.84,.08,'#c42a6e']],NE=[[0,1],[0,2],[1,3],[2,4],[2,5],[1,6],[3,7],[4,7],[3,4]];
+if(window.PART===2){NET=[[.52,.40,'#a35c00'],[.62,.14,'#c42a6e'],[.55,.08,'#c42a6e'],[.70,.09,'#c42a6e'],[.70,.21,'#c42a6e'],[.83,.40,'#1e55c8'],[.92,.32,'#1e55c8'],[.93,.47,'#1e55c8'],[.80,.54,'#1e55c8'],[.40,.55,'#13733a'],[.31,.49,'#13733a'],[.30,.60,'#13733a']];NE=[[0,1],[1,2],[1,3],[1,4],[3,4],[0,5],[5,6],[5,7],[5,8],[7,8],[0,9],[9,10],[9,11],[10,11]];}
 LAB.pixelCover($('cvCover'),function(o,w,h,t){var R=function(x,y,a,b,c){o.fillStyle=c;o.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(a)),Math.max(1,Math.round(b)));};
   R(0,0,w,h,'#fbfaf7');for(var i=0;i<w;i+=16)R(i,0,1,h*.7,'#f1eee7');
   R(0,h*.7,w,h*.05,'#b98654');R(0,h*.7,w,2,'#d8a873');R(0,h*.75,w,h*.25,'#8a5d3b');for(i=0;i<w;i+=22)R(i,h*.76,1,h*.24,'#754c2f');
-  // 선반과 잔
+  if(window.PART!==2){// 선반과 잔
   R(w*.05,h*.52,w*.34,3,'#b98654');for(i=0;i<6;i++){var x=w*(.07+i*.053);R(x,h*.52-11,10,11,['#c42a6e','#1e55c8','#13733a','#a35c00','#7a3fd6','#0b7a86'][i]);R(x+10,h*.52-8,3,5,'#d5dbe2');R(x+2,h*.52-9,2,6,'#ffffff88');}
+  }
+  if(window.PART!==2){
   // 커피잔
   var cx=w*.52,cy=h*.7;R(cx-17,cy-20,34,17,'#ffffff');R(cx-17,cy-20,34,1,'#16212b');R(cx-18,cy-20,1,14,'#16212b');R(cx+17,cy-20,1,14,'#16212b');R(cx-14,cy-4,28,1,'#16212b');R(cx-14,cy-18,28,3,'#6b4226');R(cx+18,cy-16,6,2,'#16212b');R(cx+23,cy-15,2,7,'#16212b');R(cx+18,cy-8,6,2,'#16212b');R(cx-22,cy-2,44,2,'#d5dbe2');
   for(i=0;i<26;i++){var u=((i/26)+t*.06)%1,sx=cx+(w*.62-cx)*u*u+Math.sin(u*9+t*1.4)*5*(1-u*.4),sy=cy-22-(h*.28-22)*u;o.globalAlpha=.75*(1-u*.5);R(sx,sy,3,3,'#b9b3c9');}o.globalAlpha=1;
+  }
   var S=NET.map(function(n,i){return [n[0]*w+Math.sin(t*.9+i)*2,n[1]*h+Math.cos(t*.8+i*2)*2];});
   NE.forEach(function(e,i){var a=S[e[0]],b=S[e[1]],n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])));for(var k=0;k<=n;k++)R(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1,1,'#8a94a3');var p=(t*.35+i*.21)%1;R(a[0]+(b[0]-a[0])*p-1,a[1]+(b[1]-a[1])*p-1,3,3,'#f0b400');});
   S.forEach(function(p,i){var r=5+(i%3);R(p[0]-r,p[1]-r+2,r*2,r*2-4,NET[i][2]);R(p[0]-r+2,p[1]-r,r*2-4,r*2,NET[i][2]);R(p[0]-r+3,p[1]-r+3,2,2,'#ffffffcc');});});

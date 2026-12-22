@@ -23,6 +23,7 @@ N = [
 ("concept/ontology-field","Concept","온톨로지의 분야","Field in an ontology","#fields",2,"개념이 속한 주제의 자리. 연구실 지도에서는 학술표준분류 중분류를 쓰며, 분야끼리는 위아래가 없다."),
 ("concept/ontology-viewpoint","Concept","온톨로지의 관점","Viewpoint in an ontology","#fields",2,"같은 개념을 두고 무엇을 묻는지. 수식·측정·절차·제도·역사처럼 설명하는 시각을 말한다."),
 ("concept/ontology-passage","Concept","온톨로지의 통로","Passage between fields","#fields",2,"여러 분야가 함께 가진 개념. 한 분야의 질문이 다른 분야로 건너가는 자리가 된다."),
+("claim/same-name-not-same","Claim","이름이 같다고 같은 것은 아니다","Same name is not same thing","#fields",2,"통로 후보 네 쌍 중 이름이 같은 세 쌍을 이으면 맞는 것은 하나뿐이었다. 설명용 예시."),
 ("concept/context-graph","Concept","맥락 그래프","Context graph","#next",2,"전체 지식 가운데 지금 이 일에 필요한 부분과 지금 상황만 골라낸 그래프. 업계에서 쓰는 설명용 이름이다."),
 ("concept/procedural-graph","Concept","절차 그래프","Procedural graph","#next",2,"다음에 무엇을 할지 순서를 담은 그래프. 업계에서 쓰는 설명용 이름이다."),
 ("concept/agent","Concept","AI 에이전트","AI agent","#next",2,"LLM이 도구를 골라 부르며 여러 단계로 일하는 프로그램."),
@@ -59,6 +60,7 @@ E = [
 ("concept/ontology-viewpoint","partOf","concept/ontology","#fields"),
 ("concept/ontology-field","contrastsWith","concept/ontology-viewpoint","#fields"),
 ("concept/ontology-field","prerequisiteOf","concept/ontology-passage","#fields"),
+("claim/same-name-not-same","supports","concept/ontology-passage","#fields"),
 ("concept/knowledge-graph","prerequisiteOf","concept/context-graph","#next"),
 ("concept/context-graph","contrastsWith","concept/procedural-graph","#next"),
 ("concept/context-graph","relatedTo","concept/agent","#next"),
@@ -70,4 +72,6 @@ REFS = [
  dict(id="owl2primer2012",type="webpage",title="OWL 2 Web Ontology Language Primer (Second Edition)",author=[dict(family="Hitzler",given="Pascal"),dict(family="Krötzsch",given="Markus"),dict(family="Parsia",given="Bijan"),dict(family="Patel-Schneider",given="Peter F."),dict(family="Rudolph",given="Sebastian")],y=2012,container="W3C Recommendation, 11 December 2012",URL="https://www.w3.org/TR/owl2-primer/",supports=["concept/open-world-assumption"],by="W3C 문서 2장 확인, 2026-12-23"),
  dict(id="noy2001",type="report",title="Ontology Development 101: A Guide to Creating Your First Ontology",author=[dict(family="Noy",given="Natalya F."),dict(family="McGuinness",given="Deborah L.")],y=2001,container="Stanford University",URL="https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html",supports=["concept/competency-question"],by="Protégé 위키·스탠퍼드 원문 첫 부분 확인, 2026-12-23"),
  dict(id="openontologies2026",type="software",title="Open Ontologies",author=[dict(family="Rovai",given="Fabio")],y=2026,container="GitHub fabio-rovai/open-ontologies (MIT License)",URL="https://github.com/fabio-rovai/open-ontologies",supports=["concept/derivation-certificate"],by="저장소 README(b4cf854) 확인, 직접 실행은 하지 않음, 2026-12-23"),
+ dict(id="ahnboatmap2026",type="webpage",title="분야별 온톨로지 지도",author=[dict(literal="안상선")],y=2026,container="AHNBOAT LAB",URL="https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html",supports=["concept/context-graph","concept/procedural-graph"],by="저장소의 페이지 원본 확인, 2026-12-23",part=2),
+ dict(id="ahnboatring2026",type="webpage",title="분야 원형 온톨로지 보기",author=[dict(literal="안상선")],y=2026,container="ahnboat lab 연구실 도구함",URL="https://adminmrobo.github.io/ahnboat_ontology_feed/layers/",supports=["concept/ontology-field","concept/ontology-viewpoint","concept/ontology-passage"],by="저장소의 페이지 원본과 feeds/layers.json 확인, 2026-12-23",part=2),
 ]

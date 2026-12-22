@@ -1,0 +1,97 @@
+[
+ {
+  "id": "ahnboatmap2026",
+  "type": "webpage",
+  "title": "분야별 온톨로지 지도",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "URL": "https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "AHNBOAT LAB",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     23
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahnboatmap2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/context-graph",
+    "lab:concept/procedural-graph"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저장소의 페이지 원본 확인, 2026-12-23",
+   "checkedSource": "web"
+  }
+ },
+ {
+  "id": "ahnboatring2026",
+  "type": "webpage",
+  "title": "분야 원형 온톨로지 보기",
+  "author": [
+   {
+    "literal": "안상선"
+   }
+  ],
+  "URL": "https://adminmrobo.github.io/ahnboat_ontology_feed/layers/",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "ahnboat lab 연구실 도구함",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     23
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/ahnboatring2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/ontology-field",
+    "lab:concept/ontology-viewpoint",
+    "lab:concept/ontology-passage"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저장소의 페이지 원본과 feeds/layers.json 확인, 2026-12-23",
+   "checkedSource": "web"
+  }
+ }
+]
