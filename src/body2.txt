@@ -3,9 +3,8 @@
 <div id="prog"></div>
 <div id="tip" role="tooltip"></div>
 <div class="cover" id="cover"><div class="frame">
-<canvas id="cvCover" role="img" aria-label="표지 — 세 부서의 작은 지도가 가운데 점 하나로 이어진다"></canvas>
+<img class="cimg" src="assets/img/cover_part2.webp" width="1600" height="900" fetchpriority="high" alt="가운데 빛나는 우유병으로 금빛 띠 세 갈래가 모인다. 초록, 분홍, 파랑 지도를 든 세 모둠의 연구실 식구와 작화선생이 띠를 잡고, 박사가 뒤에서 두 팔을 벌린다">
 <div class="ctitle"><small>자연어 분석과 LLM 연구실 · 온톨로지 편 · 입문 2편</small><b>메모가<br>지도가 되면</b></div>
-<div class="crew"><img data-s="doc_e08" alt="박사"><img data-s="asst_e01" alt="조수 하루"><img data-s="fly_e09" alt="초파리 연구원"><img data-s="robo_e13" alt="주판봇"></div>
 </div></div>
 
 <div class="wrap">
@@ -35,6 +34,7 @@
 <section id="fields" class="lv">
 <h2>지도가 커지면 — 분야, 관점, 통로</h2>
 @doc:e07|카페가 커져서 주방, 구매, 위생 부서가 생겼습니다. 우유 이야기는 어느 부서의 것일까요?
+<figure class="scene"><img src="assets/img/p1_passage.webp" width="1200" height="675" loading="lazy" decoding="async" alt="가운데 우유병 하나를 세 사람이 다르게 살핀다. 시아는 온도계를 대고, 하루는 라떼에 붓고, 작화선생은 저울과 동전을 놓고 적는다"><figcaption>같은 우유를 시아는 보관 온도로, 하루는 메뉴로, 작화선생은 값으로 봅니다.</figcaption></figure>
 <div id="an7"></div>
 <div class="steps">
 <div><b style="color:var(--info)">분야 — 어디 이야기인가</b>주방, 구매, 위생처럼 주제가 다른 자리입니다. 서로 위아래가 없습니다.</div>
@@ -45,6 +45,7 @@
 @robo:e16|이름이 같으면 전부 통로죠! 자동으로 다 합칠게요!
 @fly:e07|‘배’는 과일일까, 타는 배일까? 이름이 같다고 같은 것은 아니야. 후보로 두고 사람이 봐야 해.
 </div>
+<figure class="scene"><img src="assets/img/p2_passage.webp" width="1200" height="675" loading="lazy" decoding="async" alt="주판봇이 찻잔과 장난감 트럭을 리본으로 묶고, 초파리가 가위를 들고 말린다. 오른쪽에서 하루는 우유병 두 개를 리본으로 묶는다"><figcaption>마시는 차와 타는 차를 묶은 주판봇, 같은 우유끼리 묶은 하루.</figcaption></figure>
 <div class="judge" id="p8"><h4>AI 판단 코너 · 실험 1 — 이 둘은 이어도 되는 통로일까요?</h4>
 <p style="margin:0 0 6px">주판봇이 부서마다 적은 메모에서 후보 네 쌍을 뽑았습니다. 같은 것이면 잇고, 다른 것이면 떼어 두세요.</p>
 <div id="p8list"></div>
@@ -52,6 +53,7 @@
 <div class="insight" aria-live="polite" style="background:#fff"><p id="p8msg"></p></div></div>
 <h3>실제 지도로 보기</h3>
 <p>이 연구실의 해설 글에서 모은 개념도 같은 방식으로 정리해 두었습니다. 카페의 부서 대신 컴퓨터학, 통계학 같은 학문 분야를 둥글게 놓고, 함께 가진 개념을 띠로 이었습니다.</p>
+<figure class="scene"><img src="assets/img/p3_fields.webp" width="1200" height="675" loading="lazy" decoding="async" alt="색과 크기가 다른 둥근 방석 아홉 개에 식구들이 둘러앉고, 가운데 작화선생이 굵기가 다른 금빛 띠로 방석을 잇는다. 하루와 주판봇 사이의 띠가 가장 굵다"><figcaption>방석은 분야, 띠는 통로입니다. 굵은 띠는 함께 가진 개념이 많다는 뜻입니다.</figcaption></figure>
 <div class="agrid"><div id="an8"></div><div id="an9"></div></div>
 <p class="foot">숫자는 <a href="https://adminmrobo.github.io/ahnboat_ontology_feed/layers/">분야 원형 온톨로지 보기</a>의 2026-12-23 데이터입니다. 여러 분야에 든 개념은 분야마다 한 번씩 세었으므로, 분야별 수를 더하면 전체보다 큽니다. 분야는 학술표준분류 중분류를 따르고, 일부 개념의 분야는 이웃 개념으로 추정했습니다. 관점은 규칙으로 자동으로 붙인 것이라 틀릴 수 있고, 한 개념에 여러 관점이 붙기도 하며, 관점이 없는 개념도 있습니다.</p>
 <div class="reco"><b>직접 돌려 보기:</b> <a href="https://adminmrobo.github.io/ahnboat_ontology_feed/layers/">분야 원형 온톨로지 보기</a>에서 분야 하나를 눌러 보세요. 그 분야가 어느 분야와 통로를 가장 많이 가졌는지 나옵니다.</div>
@@ -62,6 +64,7 @@
 <h2>그다음 이야기 — 이 메모로 AI가 무엇을 하나</h2>
 @asst:e09|지도까지 이었는데, 그래서 이걸로 AI가 뭘 하는 거예요?
 <p>AI가 일을 도우려면 사실만으로는 부족합니다. <b>지금 이 손님</b>에게 필요한 것만 골라내고, <b>다음에 무엇을 할지</b> 알아야 합니다. 업계에서는 그래프를 지식·맥락·절차 셋으로 나눠 설명하곤 합니다. 앞에 온톨로지를, 뒤에 실제로 움직이는 AI를 붙이면 다섯 층이 됩니다.</p>
+<figure class="scene"><img src="assets/img/p5_layers.webp" width="1200" height="675" loading="lazy" decoding="async" alt="다섯 단 케이크 모형에 아래부터 박사, 시아, X1, 모아, 주판봇이 서서 빛나는 구슬을 위로 건넨다. 맨 위 주판봇이 넣은 카드는 미끄럼틀을 타고 둘째 단으로 내려온다"><figcaption>맨 아래가 온톨로지, 맨 위가 AI입니다. 위에서 적은 기록은 둘째 단, 지식 그래프로 돌아옵니다.</figcaption></figure>
 <div id="an10"></div>
 <details><summary>표로 보기 (눌러서 펼치기)</summary><div class="tw"><table class="tb cmp"><tr><th>층</th><th>묻는 것</th><th>우리 카페에서는</th><th>어디서 해 보나</th></tr>
 <tr><td>온톨로지</td><td>무엇이 어떤 종류인가</td><td>“들어간다”, “종류이다”라는 약속</td><td>1편 ①②단계</td></tr>
@@ -73,6 +76,7 @@
 @robo:e12|AI에게 메뉴 전체를 다 보여 주면 되죠! 많을수록 똑똑해져요!
 @fly:e07|두유가 품절인 건 메모 어디에도 없어. 지금 상황을 골라 넣어 봐.
 </div>
+<figure class="scene"><img src="assets/img/p4_context.webp" width="1200" height="675" loading="lazy" decoding="async" alt="하루가 조명으로 큰 지도의 점 세 개만 밝힌다. 주판봇은 커피와 노란 꽃차를 쟁반에 올리고, X2는 빈 상자를 거꾸로 들어 보인다"><figcaption>X2가 든 빈 상자가 ‘오늘 두유 품절’입니다. 주판봇은 밝아진 곳만 보고 두 잔을 골랐습니다.</figcaption></figure>
 <div class="panel" id="p7"><div class="ptitle">실험 2 · 이 손님에게 필요한 것만 남기기</div>
 <div class="ctrl"><div class="group" id="p7c"></div></div>
 <div class="gbox"><svg id="g7" viewBox="0 0 640 430" role="img" aria-label="예시 카페 그림에서 고른 조건과 이어진 점만 밝아진다"></svg></div>
@@ -91,6 +95,7 @@
 
 <section id="sum" class="lv">
 <h2>정리</h2>
+<figure class="scene"><img src="assets/img/cover_part2_b.webp" width="1200" height="675" loading="lazy" decoding="async" alt="벽을 채운 큰 지도에 파랑, 분홍, 초록 세 영역이 있고, 작화선생이 받침에 올라 영역을 잇는 금색 선을 긋는다. 박사는 등으로 한쪽을 비추고 식구들이 지켜본다"><figcaption>세 영역을 잇는 금색 선이 통로입니다.</figcaption></figure>
 <div class="tw"><table class="tb cmp"><tr><th>말</th><th>카페에서는</th><th>회사에서는</th><th>기억할 한 줄</th></tr>
 <tr><td>분야</td><td>주방 · 구매 · 위생</td><td>영업 · 생산 · 회계</td><td>위아래 없이 나란히 놓는다</td></tr>
 <tr><td>관점</td><td>쓰임 · 값 · 보관</td><td>같은 상품의 매출 · 원가 · 품질</td><td>같은 것도 묻는 바가 다르다</td></tr>
@@ -104,6 +109,7 @@
 
 <section id="outro" class="lv">
 <h2>아웃트로</h2>
+<figure class="scene"><img src="assets/img/p_outro.webp" width="1200" height="675" loading="lazy" decoding="async" alt="연구실 식구 아홉과 작화선생이 큰 원탁에 둘러앉아 잔을 든다. 식탁보에는 이어진 지도가, 가운데에는 우유병이 있다. 작화선생은 단체 그림을 들어 보인다"><figcaption>하나로 이어진 지도 둘레에 모두 모였습니다. 시아는 벌써 졸고 있네요.</figcaption></figure>
 @robo:e14|이름만 보고 이었더니 마시는 차와 배송 차가 붙어 버렸어요.
 @fly:e16|그래서 사람이 한 번 보는 거야. 후보를 빨리 찾아 준 건 네 덕분이고.
 @asst:e01|우유 값이 오르면 카페라떼와 말차라떼를 먼저 보면 되네요! 두 부서 메모를 이으니 바로 나왔어요.

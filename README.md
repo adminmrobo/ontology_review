@@ -36,7 +36,7 @@
 | `index.html` · `part2.html` | 완성된 1편 · 2편(각각 한 파일, 외부 라이브러리 없음) |
 | `docs/PLAN.md` | 1차년도 정리 분석, 2·3차년도 제안, 콘텐츠 기획안 |
 | `docs/READER_TEST.md` | 처음 접하는 분께 읽혀 볼 때 쓰는 확인표 |
-| `IMG_spec.md` | 표지·장면 그림 명세 |
+| `assets/img/` · `IMG_spec.md` | 치비 표지·장면 그림과 명세 |
 | `kg/` | 편마다 지식 색인 원본(kg · refs · meta) |
 | `src/`, `tools/build.py` | 페이지 원본과 합치는 스크립트 |
 

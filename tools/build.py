@@ -88,8 +88,8 @@ for part, P in PARTS.items():
         c["lab"] = dict(work=L+"work/"+r["id"], role="background", supports=[L+s for s in r["supports"]], locs=[], verified=dict(title=True, author=True, year=True, container=True, pages="page" in r, doi=False), checkedBy=r["by"], checkedSource="web")
         refs.append(c)
     meta = dict(title=TITLE, number=P["num"], series="자연어 분석과 LLM 연구실", about=[L+x for x in P["about"]], basedOn=[r["id"] for r in RF],
-        educationalLevel="입문", creator=[dict(name="안상선", role="author")], contributor=[dict(name="AI 보조 제작", role="assistant")], date=DATE, version="2.0", language=["ko"], license="CC BY-NC 4.0", url=URL, registry="KG_00_registry 0.2",
-        learningResourceType="explainer", seeAlso=BASE+P["seealso"], domain=["ai"], suggestedCitation=f"안상선 (2026). {TITLE}. 자연어 분석과 LLM 연구실 · {P["num"]}, v2.0.")
+        educationalLevel="입문", creator=[dict(name="안상선", role="author")], contributor=[dict(name="AI 보조 제작", role="assistant")], date=DATE, version="2.1", language=["ko"], license="CC BY-NC 4.0", url=URL, registry="KG_00_registry 0.2",
+        learningResourceType="explainer", seeAlso=BASE+P["seealso"], domain=["ai"], suggestedCitation=f"안상선 (2026). {TITLE}. 자연어 분석과 LLM 연구실 · {P["num"]}, v2.1.")
     (R/"kg"/P["page"]).mkdir(parents=True, exist_ok=True)
     for n, o in (("kg", kg), ("refs", refs), ("meta", meta)): (R/"kg"/P["page"]/f"{n}.json").write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
     ld = rd(f"kg-ld.{P['page']}.json") if (S/f"kg-ld.{P['page']}.json").exists() else "{}"
@@ -146,7 +146,7 @@ for part, P in PARTS.items():
 <p><b>예시값·설명용 모형인 것:</b> {P["example"]}</p>
 <p><b>출처</b></p>
 <ol>{rl}</ol>
-<p>{P["link"]} · 같은 시리즈: <a href="https://adminmrobo.github.io/ontology_trend_report/">왜 지금 온톨로지인가</a> · <a href="https://adminmrobo.github.io/ontology_kg_vfx/">온톨로지를 VFX로 그리면</a> · <a href="https://adminmrobo.github.io/ontology_second_barin_os/">두 번째 뇌의 지도를 뜯어보면</a> · 그림의 연구실 캐릭터: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a></p>
+<p>{P["link"]} · 같은 시리즈: <a href="https://adminmrobo.github.io/ontology_trend_report/">왜 지금 온톨로지인가</a> · <a href="https://adminmrobo.github.io/ontology_kg_vfx/">온톨로지를 VFX로 그리면</a> · <a href="https://adminmrobo.github.io/ontology_second_barin_os/">두 번째 뇌의 지도를 뜯어보면</a> · 표지와 장면 그림은 AI 이미지 도구로 만들고 사람이 골랐습니다 · 연구실 캐릭터: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a></p>
 </div></footer>
 <script>var SPRITE={j({k: spr[k] for k in usedkeys(body)})};
 [].forEach.call(document.querySelectorAll('img[data-s]'),function(i){{i.src=SPRITE[i.dataset.s];}});</script>

@@ -199,21 +199,5 @@ on('mai',function(){var b=$('mai'),t='아래에 붙이는 글을 읽고 온톨�
   if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){done(1);},function(){done(0);});else done(0);});
 drawMine();
 
-/* ── 표지: 커피잔의 김이 지도가 된다 ── */
-var NET=[[.62,.42,'#c42a6e'],[.70,.30,'#1e55c8'],[.79,.38,'#1e55c8'],[.74,.16,'#13733a'],[.86,.22,'#13733a'],[.92,.36,'#a35c00'],[.60,.22,'#a35c00'],[.84,.08,'#c42a6e']],NE=[[0,1],[0,2],[1,3],[2,4],[2,5],[1,6],[3,7],[4,7],[3,4]];
-if(window.PART===2){NET=[[.52,.40,'#a35c00'],[.62,.14,'#c42a6e'],[.55,.08,'#c42a6e'],[.70,.09,'#c42a6e'],[.70,.21,'#c42a6e'],[.83,.40,'#1e55c8'],[.92,.32,'#1e55c8'],[.93,.47,'#1e55c8'],[.80,.54,'#1e55c8'],[.40,.55,'#13733a'],[.31,.49,'#13733a'],[.30,.60,'#13733a']];NE=[[0,1],[1,2],[1,3],[1,4],[3,4],[0,5],[5,6],[5,7],[5,8],[7,8],[0,9],[9,10],[9,11],[10,11]];}
-LAB.pixelCover($('cvCover'),function(o,w,h,t){var R=function(x,y,a,b,c){o.fillStyle=c;o.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(a)),Math.max(1,Math.round(b)));};
-  R(0,0,w,h,'#fbfaf7');for(var i=0;i<w;i+=16)R(i,0,1,h*.7,'#f1eee7');
-  R(0,h*.7,w,h*.05,'#b98654');R(0,h*.7,w,2,'#d8a873');R(0,h*.75,w,h*.25,'#8a5d3b');for(i=0;i<w;i+=22)R(i,h*.76,1,h*.24,'#754c2f');
-  if(window.PART!==2){// 선반과 잔
-  R(w*.05,h*.52,w*.34,3,'#b98654');for(i=0;i<6;i++){var x=w*(.07+i*.053);R(x,h*.52-11,10,11,['#c42a6e','#1e55c8','#13733a','#a35c00','#7a3fd6','#0b7a86'][i]);R(x+10,h*.52-8,3,5,'#d5dbe2');R(x+2,h*.52-9,2,6,'#ffffff88');}
-  }
-  if(window.PART!==2){
-  // 커피잔
-  var cx=w*.52,cy=h*.7;R(cx-17,cy-20,34,17,'#ffffff');R(cx-17,cy-20,34,1,'#16212b');R(cx-18,cy-20,1,14,'#16212b');R(cx+17,cy-20,1,14,'#16212b');R(cx-14,cy-4,28,1,'#16212b');R(cx-14,cy-18,28,3,'#6b4226');R(cx+18,cy-16,6,2,'#16212b');R(cx+23,cy-15,2,7,'#16212b');R(cx+18,cy-8,6,2,'#16212b');R(cx-22,cy-2,44,2,'#d5dbe2');
-  for(i=0;i<26;i++){var u=((i/26)+t*.06)%1,sx=cx+(w*.62-cx)*u*u+Math.sin(u*9+t*1.4)*5*(1-u*.4),sy=cy-22-(h*.28-22)*u;o.globalAlpha=.75*(1-u*.5);R(sx,sy,3,3,'#b9b3c9');}o.globalAlpha=1;
-  }
-  var S=NET.map(function(n,i){return [n[0]*w+Math.sin(t*.9+i)*2,n[1]*h+Math.cos(t*.8+i*2)*2];});
-  NE.forEach(function(e,i){var a=S[e[0]],b=S[e[1]],n=Math.ceil(Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])));for(var k=0;k<=n;k++)R(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n,1,1,'#8a94a3');var p=(t*.35+i*.21)%1;R(a[0]+(b[0]-a[0])*p-1,a[1]+(b[1]-a[1])*p-1,3,3,'#f0b400');});
-  S.forEach(function(p,i){var r=5+(i%3);R(p[0]-r,p[1]-r+2,r*2,r*2-4,NET[i][2]);R(p[0]-r+2,p[1]-r,r*2-4,r*2,NET[i][2]);R(p[0]-r+3,p[1]-r+3,2,2,'#ffffffcc');});});
+/* ── 끝 ── */
 })();

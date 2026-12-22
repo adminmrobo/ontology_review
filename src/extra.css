@@ -40,3 +40,12 @@
 .agrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 @media (max-width:860px){.agrid{grid-template-columns:1fr;gap:0}}
 @media (max-width:460px){.abox{padding:12px 10px}}
+.cover .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover .ctitle{z-index:2}
+/* 휴대폰에서는 제목이 인물과 겹치므로 숨긴다(바로 아래 큰 제목이 있다) */
+@media (max-width:600px){.cover .frame{aspect-ratio:16/9}.cover .ctitle{display:none}}
+.cover .ctitle b{font-size:clamp(18px,3.7vw,40px)}
+.scene{margin:16px 0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff}
+.scene img{display:block;width:100%;height:auto}
+.scene figcaption{padding:10px 16px;font-size:15px;color:var(--muted)}
+#lv1 .scene,#lv2 .scene,#lv3 .scene,#lv4 .scene,#lv5 .scene,#duel .scene,#mine .scene,#outro .scene,#cast .scene,#sum .scene,#fields .scene,#next .scene{max-width:860px;margin-left:auto;margin-right:auto}
