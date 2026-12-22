@@ -20,6 +20,9 @@ N = [
 ("method/five-graph-questions","Method","그래프를 읽는 다섯 질문","Five questions for reading a graph","#lv5",2,"이웃·길·중심·다리·빈 곳. 질문 하나를 골라 그 답만 밝혀 읽는 방법."),
 ("concept/degree-handshake","Concept","차수와 악수 정리","Degree and handshake lemma","#lv5",2,"점에 붙은 선의 수를 차수라 하고, 모든 차수의 합은 선 수의 두 배와 같다."),
 ("method/answer-table","Method","정답표","Answer lookup table","#duel",2,"대상마다, 질문마다 답을 직접 적어 두는 방법. 적을 양은 대상 수 × 질문 수."),
+("concept/context-graph","Concept","맥락 그래프","Context graph","#next",2,"전체 지식 가운데 지금 이 일에 필요한 부분과 지금 상황만 골라낸 그래프. 업계에서 쓰는 설명용 이름이다."),
+("concept/procedural-graph","Concept","절차 그래프","Procedural graph","#next",2,"다음에 무엇을 할지 순서를 담은 그래프. 업계에서 쓰는 설명용 이름이다."),
+("concept/agent","Concept","AI 에이전트","AI agent","#next",2,"LLM이 도구를 골라 부르며 여러 단계로 일하는 프로그램."),
 ("claim/size-decides","Claim","적을 양은 규모와 질문 수가 정한다","Scale decides which is cheaper","#duel",2,"작은 가게(메뉴 8·질문 1)는 정답표 8줄 대 35줄, 큰 가게(메뉴 100·질문 10)는 온톨로지 340줄 대 1,000줄. 설명용 계산."),
 ("limitation/shape-not-truth","Limitation","모양이 맞아도 사실은 아닐 수 있다","Well-formed is not true","#lv2",2,"컴퓨터는 줄의 모양을 확인할 뿐, 사실인지는 사람이 확인해야 한다."),
 ("limitation/error-propagation","Limitation","틀린 한 줄이 추론으로 번진다","Errors propagate through inference","#lv4",2,"초안의 틀린 줄을 그대로 두면 추론이 그 줄을 이어 틀린 답을 여러 개 만든다."),
@@ -49,6 +52,10 @@ E = [
 ("concept/degree-handshake","prerequisiteOf","method/five-graph-questions","#lv5"),
 ("concept/ontology","contrastsWith","method/answer-table","#duel"),
 ("claim/size-decides","supports","method/answer-table","#duel"),
+("concept/knowledge-graph","prerequisiteOf","concept/context-graph","#next"),
+("concept/context-graph","contrastsWith","concept/procedural-graph","#next"),
+("concept/context-graph","relatedTo","concept/agent","#next"),
+("concept/procedural-graph","relatedTo","concept/agent","#next"),
 ("concept/ontology","raises","question/when-to-add-probability","#sum"),
 ]
 REFS = [

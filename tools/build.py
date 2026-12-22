@@ -56,8 +56,8 @@ for r in g["REFS"]:
     c["lab"] = dict(work=L+"work/"+r["id"], role="background", supports=[L+s for s in r["supports"]], locs=[], verified=dict(title=True, author=True, year=True, container=True, pages="page" in r, doi=False), checkedBy=r["by"], checkedSource="web")
     refs.append(c)
 meta = dict(title=TITLE, number="온톨로지 편 · 입문", series="자연어 분석과 LLM 연구실", about=[L+"concept/ontology", L+"concept/triple", L+"concept/ontology-inference", L+"concept/knowledge-graph"], basedOn=[r["id"] for r in g["REFS"]],
-    educationalLevel="입문", creator=[dict(name="안상선", role="author")], contributor=[dict(name="AI 보조 제작", role="assistant")], date=DATE, version="1.1", language=["ko"], license="CC BY-NC 4.0", url=URL, registry="KG_00_registry 0.2",
-    learningResourceType="explainer", seeAlso="https://adminmrobo.github.io/ontology_kg_vfx/", domain=["ai"], suggestedCitation=f"안상선 (2026). {TITLE}. 자연어 분석과 LLM 연구실 · 온톨로지 편, v1.1.")
+    educationalLevel="입문", creator=[dict(name="안상선", role="author")], contributor=[dict(name="AI 보조 제작", role="assistant")], date=DATE, version="1.2", language=["ko"], license="CC BY-NC 4.0", url=URL, registry="KG_00_registry 0.2",
+    learningResourceType="explainer", seeAlso="https://adminmrobo.github.io/ontology_kg_vfx/", domain=["ai"], suggestedCitation=f"안상선 (2026). {TITLE}. 자연어 분석과 LLM 연구실 · 온톨로지 편, v1.2.")
 (R/"kg").mkdir(exist_ok=True)
 for n, o in (("kg", kg), ("refs", refs), ("meta", meta)): (R/"kg"/f"{n}.json").write_text(json.dumps(o, ensure_ascii=False, indent=1), encoding="utf-8")
 ld = rd("kg-ld.json") if (S/"kg-ld.json").exists() else "{}"

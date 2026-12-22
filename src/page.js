@@ -4,7 +4,8 @@ var QUIZ={
 3:{q:'‘오늘의 쿠키’에 재료가 하나도 적혀 있지 않습니다. 유제품이 들었나요?',o:['안 들었다','들었다','아직 모른다'],a:2,why:'적지 않은 것은 “없다”가 아니라 “모른다”입니다.'},
 4:{q:'AI 초안을 볼 때 가장 알맞은 방법은 무엇일까요?',o:['점선부터 보고 실선도 확인한다','실선은 믿고 넘어간다','점선은 모두 지운다'],a:0,why:'점선이 더 위험하지만, 이 실험에서는 실선에도 틀린 줄이 하나 있었습니다.'},
 5:{q:'그래프에서 아무것과도 이어지지 않은 점은 무슨 신호일까요?',o:['가장 중요한 개념','아직 적지 않은 지식','지워야 할 오류'],a:1,why:'빠진 줄이 있다는 신호입니다. 지우기 전에 이을 곳이 있는지 먼저 봅니다.'},
-6:{q:'재료 하나의 묶음이 바뀌었습니다. 온톨로지에서는 몇 줄을 고칠까요?',o:['그 재료가 든 메뉴 수만큼','질문 수만큼','한 줄'],a:2,why:'재료와 묶음 사이의 한 줄만 고치면 메뉴의 답은 추론으로 따라 바뀝니다.'}};
+6:{q:'재료 하나의 묶음이 바뀌었습니다. 온톨로지에서는 몇 줄을 고칠까요?',o:['그 재료가 든 메뉴 수만큼','질문 수만큼','한 줄'],a:2,why:'재료와 묶음 사이의 한 줄만 고치면 메뉴의 답은 추론으로 따라 바뀝니다.'},
+7:{q:'“오늘 두유 품절”은 어디에 두는 것이 알맞을까요?',o:['“두유 — 종류이다 — 식물성 음료” 줄을 지운다','지금 상황을 담는 맥락에 둔다','메뉴판에서 두유라떼를 영영 뺀다'],a:1,why:'오늘만 맞는 사실이라 맥락에 둡니다. 두유가 식물성 음료라는 지식은 품절이어도 그대로입니다.'}};
 (function(){
 'use strict';
 var $=function(i){return document.getElementById(i);}, esc=LAB.esc;
@@ -136,6 +137,18 @@ function draw5(){[].forEach.call($('p5q').querySelectorAll('button'),function(b)
   svg($('g5'),P5,baseL,{color:col,hiN:hn,hiE:he});T('p5msg',msg);}
 $('p5q').onclick=function(e){var b=e.target.closest('button');if(!b)return;q5=b.dataset.q;draw5();};
 $('g5').onclick=function(e){var g=e.target.closest('.nd');if(!g)return;q5='near';s5=g.dataset.n;draw5();};draw5();
+
+/* ── 실험 6: 조건과 이어진 점만 남긴다(맥락 그래프) ── */
+var C7=[['유제품은 안 마셔요','kind',DAIRY],['카페인도 피해요','kind','카페인 재료'],['오늘 두유 품절','out','두유'],['오늘 캐모마일 품절','out','캐모마일']],c7={0:1};
+$('p7c').innerHTML='<span class="glabel">지금 상황</span>'+C7.map(function(c,i){return '<button class="bt" data-i="'+i+'">'+c[0]+'</button>';}).join('');
+function draw7(){var on7=C7.filter(function(c,i){return c7[i];}),keep=[],put=function(n){if(!has(keep,n))keep.push(n);},ok=[],ask=[],no=[];
+  [].forEach.call($('p7c').querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',!!c7[b.dataset.i]);});
+  on7.forEach(function(c){put(c[2]);Object.keys(KIND).forEach(function(i){if(i===c[2]||KIND[i]===c[2])put(i);});});
+  Object.keys(MENU).forEach(function(m){if(!MENU[m].length){ask.push(m);return;}var why=null;MENU[m].forEach(function(i){on7.forEach(function(c){if(!why&&(c[1]==='out'?i===c[2]:KIND[i]===c[2]))why=c[1]==='out'?i+' 품절':jo(i,'은','는')+' '+c[2];});if(on7.some(function(c){return i===c[2]||KIND[i]===c[2];}))put(m);});if(why)no.push(m+'('+why+')');else ok.push(m);});
+  var any=on7.length>0;svg($('g7'),P5,baseL,any?{color:col,hiN:function(n){return has(keep,n);},hiE:function(e){return has(keep,e[0])&&has(keep,e[2]);}}:{color:col});
+  T('p7n',any?keep.length:names.length);T('p7ok',ok.length);T('p7q',ask.length);
+  T('p7msg',any?'권할 메뉴 → '+(ok.length?ok.join(', '):'없음')+'. 뺀 메뉴 → '+no.join(', ')+'. '+ask.join(', ')+'는 재료를 몰라 주방에 물어봅니다.':'조건이 없으면 무엇이 중요한지 정할 수 없습니다. 위에서 지금 상황을 골라 보세요.');}
+$('p7c').onclick=function(e){var b=e.target.closest('button');if(!b)return;c7[b.dataset.i]=!c7[b.dataset.i];draw7();};draw7();
 
 /* ── 대결 ── */
 function cost(m,i,q){return {f:3*m+i+q,r:m*q};}

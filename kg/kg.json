@@ -467,6 +467,72 @@
    }
   },
   {
+   "id": "lab:concept/context-graph",
+   "type": "Concept",
+   "label": {
+    "ko": "맥락 그래프",
+    "en": "Context graph"
+   },
+   "page": "index",
+   "anchor": "#next",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "전체 지식 가운데 지금 이 일에 필요한 부분과 지금 상황만 골라낸 그래프. 업계에서 쓰는 설명용 이름이다."
+   }
+  },
+  {
+   "id": "lab:concept/procedural-graph",
+   "type": "Concept",
+   "label": {
+    "ko": "절차 그래프",
+    "en": "Procedural graph"
+   },
+   "page": "index",
+   "anchor": "#next",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "다음에 무엇을 할지 순서를 담은 그래프. 업계에서 쓰는 설명용 이름이다."
+   }
+  },
+  {
+   "id": "lab:concept/agent",
+   "type": "Concept",
+   "label": {
+    "ko": "AI 에이전트",
+    "en": "AI agent"
+   },
+   "page": "index",
+   "anchor": "#next",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "LLM이 도구를 골라 부르며 여러 단계로 일하는 프로그램."
+   }
+  },
+  {
    "id": "lab:claim/size-decides",
    "type": "Claim",
    "label": {
@@ -803,6 +869,34 @@
    "p": "lab:supports",
    "o": "lab:method/answer-table",
    "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/knowledge-graph",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/context-graph",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/context-graph",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/procedural-graph",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/context-graph",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/agent",
+   "anchor": "#next",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/procedural-graph",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/agent",
+   "anchor": "#next",
    "confidence": "high"
   },
   {

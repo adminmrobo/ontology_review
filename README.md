@@ -17,6 +17,7 @@
 | ④ AI 초안 | AI 초안 12줄 채점하기 | 틀린 한 줄이 답을 바꾼다 |
 | ⑤ 읽기 | 같은 그림에 다섯 가지 질문 던지기 | 답은 그림이 아니라 목록이다 |
 | 대결 | 정답표와 온톨로지의 줄 수 비교 | 작을 땐 표, 커지면 온톨로지 |
+| 그다음 이야기 | 손님 상황을 고르고 필요한 점만 남기기 | AI에게는 전체가 아니라 지금 필요한 부분을 준다 |
 | 내 것 만들기 | 내 분야의 줄을 적고 점검하기 | CSV와 AI에게 부탁하는 글을 가져간다 |
 
 ## 파일
@@ -33,6 +34,7 @@
 
 ## 같은 시리즈
 
+- [분야별 온톨로지 지도](https://adminmrobo.github.io/ahnboat_lab_cover_status/ontology.html)
 - [왜 지금 온톨로지인가](https://adminmrobo.github.io/ontology_trend_report/)
 - [온톨로지를 VFX로 그리면](https://adminmrobo.github.io/ontology_kg_vfx/)
 - [두 번째 뇌의 지도를 뜯어보면](https://adminmrobo.github.io/ontology_second_barin_os/)
