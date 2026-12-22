@@ -90,6 +90,20 @@ on('p3new',function(){m3['귀리라떼']=['에스프레소','귀리음료'];k3['
 on('p3cookie',function(){m3['오늘의 쿠키']=['버터'];sel3='오늘의 쿠키';draw3('“오늘의 쿠키 — 들어간다 — 버터” 한 줄을 적자, ‘모름’이 ‘유제품 들었음’으로 바뀌었습니다.');});
 on('p3reset',function(){reset3();draw3();});reset3();draw3();
 
+/* ── 실험 3-2 확인서: 줄마다 앞선 줄과 규칙으로 결론을 다시 만들어 비교한다 ── */
+function join(rule,a,b){if(!a||!b||a[2]!==b[0]||b[1]!==IS)return null;return rule==='가'?(a[1]===IN?[a[0],IN,b[2]]:null):(a[1]===IS?[a[0],IS,b[2]]:null);}
+function cert(mode){var g=mode==='wrong'?'식물성 음료':DAIRY,
+  L=[{t:['치즈케이크',IN,'크림치즈']},{t:['크림치즈',IS,g]},{t:[g,IS,'재료']},{t:['치즈케이크',IN,g],r:'가',p:[0,1]},{t:['크림치즈',IS,'재료'],r:'나',p:[1,2]},{t:['치즈케이크',IN,'재료'],r:'가',p:[3,2]}];
+  if(mode==='forge')L[3].t=['치즈케이크',IN,'식물성 음료'];
+  L.forEach(function(x,i){if(!x.r){x.ok=null;return;}var c=x.p.every(function(k){return k<i;})?join(x.r,L[x.p[0]].t,L[x.p[1]].t):null;x.ok=!!c&&c.join('|')===x.t.join('|');x.c=c;});return L;}
+function drawCert(mode){var L=cert(mode),bad=L.map(function(x,i){return x.ok===false?i+1:0;}).filter(Boolean),b=L[bad[0]-1];
+  [].forEach.call($('p3b').querySelectorAll('[data-c]'),function(x){x.setAttribute('aria-pressed',x.dataset.c===mode);});
+  $('p3bt').innerHTML='<tr><th>줄</th><th>내용</th><th>근거</th><th>다시 이어 본 결과</th></tr>'+L.map(function(x,i){return '<tr'+(x.ok===false?' style="background:var(--eye-soft)"':'')+'><td>'+(i+1)+'</td><td><b>'+x.t.join(' — ')+'</b></td><td>'+(x.r?x.p.map(function(k){return (k+1)+'번';}).join(' + ')+' · 규칙 '+x.r:'사람이 적음')+'</td><td>'+(x.ok===null?'<span style="color:var(--amber)">확인 대상 아님 · 사람 몫</span>':x.ok?'<span style="color:var(--gfp)">맞음</span>':'<b style="color:var(--eye)">맞지 않음</b>')+'</td></tr>';}).join('');
+  $('p3bm').innerHTML=mode==='ok'?'결론 세 줄을 앞줄에서 다시 만들어 보니 모두 같습니다. 답을 만든 쪽을 믿지 않고도 확인했습니다.':
+   mode==='forge'?'<span class="r">'+bad[0]+'번 줄에서 걸렸습니다.</span> '+b.p.map(function(k){return (k+1)+'번';}).join('과 ')+'을 규칙 '+b.r+'로 이으면 “'+b.c.join(' — ')+'”이어야 합니다. 그 줄을 근거로 쓴 '+bad.slice(1).join(', ')+'번도 함께 무너졌습니다.':
+   '<span class="r">모두 통과했습니다. 그런데 크림치즈는 식물성 음료가 아닙니다.</span> 확인서는 잇는 과정만 봅니다. 사람이 처음 적은 2번 줄이 사실인지는 알려 주지 않습니다.';}
+$('p3b').onclick=function(e){var b=e.target.closest('[data-c]');if(b)drawCert(b.dataset.c);};drawCert('ok');
+
 /* ── 실험 4 ── T 맞음 F 틀림 Q 확인 필요 */
 var D4=[['카페라떼',IN,'에스프레소',1,'T','첫 문장에 있습니다.'],['카페라떼',IN,'우유',1,'T','첫 문장에 있습니다.'],['두유라떼',IN,'두유',1,'T','둘째 문장에 있습니다.'],['두유라떼',IN,'우유',1,'F','“우유 대신”이라고 했으니 우유는 들어가지 않습니다.'],['말차라떼',IN,'말차',1,'T','셋째 문장에 있습니다.'],['말차라떼',IN,'우유',1,'T','셋째 문장에 있습니다.'],['버터쿠키',IN,'버터',1,'T','넷째 문장에 있습니다.'],['우유',IS,DAIRY,1,'T','마지막 문장에 있습니다.'],['버터',IS,DAIRY,1,'T','마지막 문장에 있습니다.'],
  ['두유',IS,DAIRY,0,'F','글에 없는 말이고, 두유는 콩으로 만듭니다.'],['말차라떼',IN,'에스프레소',0,'F','메모에는 말차와 우유로 만든다고 되어 있습니다.'],['버터쿠키',IN,'우유',0,'Q','맞을 수도 있지만 메모에 없습니다. 사장님께 물어봅니다.']],a4={};

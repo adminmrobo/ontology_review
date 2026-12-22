@@ -241,6 +241,56 @@
    ]
   },
   {
+   "id": "lab:concept/derivation-certificate",
+   "type": "Concept",
+   "label": {
+    "ko": "확인서(도출 증명서)",
+    "en": "Derivation certificate"
+   },
+   "page": "index",
+   "anchor": "#cert",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "결론마다 쓰인 줄과 규칙을 적어, 답을 만든 쪽을 믿지 않아도 다른 사람이 다시 따라가 확인할 수 있게 한 기록."
+   },
+   "source": [
+    {
+     "ref": "openontologies2026",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:limitation/certificate-not-premise",
+   "type": "Limitation",
+   "label": {
+    "ko": "확인서는 처음 적은 줄의 사실 여부를 보증하지 않는다",
+    "en": "A certificate does not vouch for its premises"
+   },
+   "page": "index",
+   "anchor": "#cert",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "잇는 과정이 맞아도, 사람이 처음 적은 줄이 틀리면 결론도 틀린다."
+   }
+  },
+  {
    "id": "lab:term/conditional-probability",
    "type": "Term",
    "label": {
@@ -569,6 +619,28 @@
    "definition": {
     "ko": "Stanford University (2001)."
    }
+  },
+  {
+   "id": "lab:work/openontologies2026",
+   "type": "Work",
+   "label": {
+    "ko": "Open Ontologies",
+    "en": "Open Ontologies"
+   },
+   "page": "index",
+   "anchor": "#refs",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "match": [],
+   "domain": [
+    "ai"
+   ],
+   "family": "graph",
+   "definition": {
+    "ko": "GitHub fabio-rovai/open-ontologies (MIT License) (2026)."
+   }
   }
  ],
  "edges": [
@@ -664,6 +736,20 @@
    "confidence": "high"
   },
   {
+   "s": "lab:concept/ontology-inference",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/derivation-certificate",
+   "anchor": "#cert",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/derivation-certificate",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/certificate-not-premise",
+   "anchor": "#cert",
+   "confidence": "high"
+  },
+  {
    "s": "lab:concept/triple",
    "p": "lab:prerequisiteOf",
    "o": "lab:method/llm-ontology-drafting",
@@ -744,6 +830,13 @@
    "s": "lab:concept/competency-question",
    "p": "lab:assertedIn",
    "o": "lab:work/noy2001",
+   "anchor": "#sum",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/derivation-certificate",
+   "p": "lab:assertedIn",
+   "o": "lab:work/openontologies2026",
    "anchor": "#sum",
    "confidence": "high"
   }

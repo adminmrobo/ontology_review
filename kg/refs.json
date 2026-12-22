@@ -162,5 +162,52 @@
    "checkedBy": "Protégé 위키·스탠퍼드 원문 첫 부분 확인, 2026-12-23",
    "checkedSource": "web"
   }
+ },
+ {
+  "id": "openontologies2026",
+  "type": "software",
+  "title": "Open Ontologies",
+  "author": [
+   {
+    "family": "Rovai",
+    "given": "Fabio"
+   }
+  ],
+  "URL": "https://github.com/fabio-rovai/open-ontologies",
+  "issued": {
+   "date-parts": [
+    [
+     2026
+    ]
+   ]
+  },
+  "container-title": "GitHub fabio-rovai/open-ontologies (MIT License)",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     23
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/openontologies2026",
+   "role": "background",
+   "supports": [
+    "lab:concept/derivation-certificate"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "저장소 README(b4cf854) 확인, 직접 실행은 하지 않음, 2026-12-23",
+   "checkedSource": "web"
+  }
  }
 ]

@@ -10,6 +10,8 @@ N = [
 ("concept/multiplication-principle","Concept","곱의 법칙","Multiplication principle","#lv2",2,"이어서 고르는 경우의 수는 각 단계의 경우의 수를 곱한 값이라는 규칙."),
 ("concept/ontology-inference","Concept","온톨로지 추론","Ontological inference","#lv3",2,"적어 둔 사실과 규칙을 이어, 적지 않은 사실을 끌어내는 일."),
 ("concept/open-world-assumption","Concept","열린 세계 가정","Open-world assumption","#lv3",2,"적혀 있지 않은 것을 거짓이 아니라 아직 모르는 것으로 보는 관점."),
+("concept/derivation-certificate","Concept","확인서(도출 증명서)","Derivation certificate","#cert",2,"결론마다 쓰인 줄과 규칙을 적어, 답을 만든 쪽을 믿지 않아도 다른 사람이 다시 따라가 확인할 수 있게 한 기록."),
+("limitation/certificate-not-premise","Limitation","확인서는 처음 적은 줄의 사실 여부를 보증하지 않는다","A certificate does not vouch for its premises","#cert",2,"잇는 과정이 맞아도, 사람이 처음 적은 줄이 틀리면 결론도 틀린다."),
 ("term/conditional-probability","Term","조건부 확률","Conditional probability","#lv3",2,"어떤 일을 알았을 때 다른 일이 일어날 확률. P(A | B)."),
 ("method/llm-ontology-drafting","Method","LLM으로 온톨로지 초안 쓰기","LLM-drafted ontology","#lv4",2,"문서를 LLM이 읽어 줄을 먼저 제안하고 사람이 검토하는 방식."),
 ("concept/extracted-vs-inferred","Concept","뽑은 관계와 짐작한 관계","Extracted vs. inferred relations","#lv4",2,"글에서 뽑은 줄(실선)과 AI가 짐작해 더한 줄(점선)의 구분. 검수 순서를 정하는 데 쓴다."),
@@ -37,6 +39,8 @@ E = [
 ("concept/triple","prerequisiteOf","concept/ontology-inference","#lv3"),
 ("term/conditional-probability","relatedTo","concept/ontology-inference","#lv3"),
 ("concept/open-world-assumption","relatedTo","concept/ontology-inference","#lv3"),
+("concept/ontology-inference","prerequisiteOf","concept/derivation-certificate","#cert"),
+("concept/derivation-certificate","hasLimitation","limitation/certificate-not-premise","#cert"),
 ("concept/triple","prerequisiteOf","method/llm-ontology-drafting","#lv4"),
 ("concept/extracted-vs-inferred","partOf","method/llm-ontology-drafting","#lv4"),
 ("method/llm-ontology-drafting","evaluatedBy","term/precision","#lv4"),
@@ -51,4 +55,5 @@ REFS = [
  dict(id="gruber1993",type="article-journal",title="A translation approach to portable ontology specifications",author=[dict(family="Gruber",given="Thomas R.")],y=1993,container="Knowledge Acquisition",volume="5",issue="2",page="199-220",URL="https://tomgruber.org/writing/ontolingua-kaj-1993/",supports=["concept/ontology"],by="저자 홈페이지의 서지 확인, 2026-12-23"),
  dict(id="owl2primer2012",type="webpage",title="OWL 2 Web Ontology Language Primer (Second Edition)",author=[dict(family="Hitzler",given="Pascal"),dict(family="Krötzsch",given="Markus"),dict(family="Parsia",given="Bijan"),dict(family="Patel-Schneider",given="Peter F."),dict(family="Rudolph",given="Sebastian")],y=2012,container="W3C Recommendation, 11 December 2012",URL="https://www.w3.org/TR/owl2-primer/",supports=["concept/open-world-assumption"],by="W3C 문서 2장 확인, 2026-12-23"),
  dict(id="noy2001",type="report",title="Ontology Development 101: A Guide to Creating Your First Ontology",author=[dict(family="Noy",given="Natalya F."),dict(family="McGuinness",given="Deborah L.")],y=2001,container="Stanford University",URL="https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html",supports=["concept/competency-question"],by="Protégé 위키·스탠퍼드 원문 첫 부분 확인, 2026-12-23"),
+ dict(id="openontologies2026",type="software",title="Open Ontologies",author=[dict(family="Rovai",given="Fabio")],y=2026,container="GitHub fabio-rovai/open-ontologies (MIT License)",URL="https://github.com/fabio-rovai/open-ontologies",supports=["concept/derivation-certificate"],by="저장소 README(b4cf854) 확인, 직접 실행은 하지 않음, 2026-12-23"),
 ]
