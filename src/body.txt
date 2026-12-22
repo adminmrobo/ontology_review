@@ -1,0 +1,350 @@
+<nav class="top" aria-label="이 페이지 목차"><div class="wrap"><b>자연어 분석과 LLM 연구실</b>
+<a href="#start">3줄 요약</a><a href="#lv1">① 묶음</a><a href="#lv2">② 한 줄</a><a href="#lv3">③ 알아내기</a><a href="#lv4">④ AI 초안</a><a href="#lv5">⑤ 읽기</a><a href="#duel">대결</a><a href="#sum">정리</a><a href="#mine">내 것 만들기</a><a href="#kg">지식 색인</a></div></nav>
+<div id="prog"></div>
+<div id="tip" role="tooltip"></div>
+<div class="cover" id="cover"><div class="frame">
+<canvas id="cvCover" role="img" aria-label="표지 — 카페 카운터 위 커피잔에서 올라온 김이 점과 선으로 된 지도로 바뀐다"></canvas>
+<div class="ctitle"><small>자연어 분석과 LLM 연구실 · 온톨로지 편 · 입문</small><b>카페 메뉴판으로<br>만드는 첫 온톨로지</b></div>
+<div class="crew"><img data-s="doc_e08" alt="박사"><img data-s="asst_e01" alt="조수 하루"><img data-s="fly_e09" alt="초파리 연구원"><img data-s="robo_e13" alt="주판봇"></div>
+</div></div>
+
+<div class="wrap">
+<header class="hero" id="top">
+<div class="kicker">자연어 분석과 LLM 연구실 · 온톨로지 · 처음 오신 분을 위한 입문</div>
+<h1>카페 메뉴판으로 만드는 첫 온톨로지</h1>
+<p class="q">“우유가 든 걸 안 마시는데, 뭘 시키면 될까요?” 이 질문 하나에 컴퓨터가 답하게 해 봅니다.</p>
+<p>온톨로지라는 말은 어렵게 들립니다. 하지만 하는 일은 메뉴판 옆에 메모를 붙이는 것과 비슷합니다. “라떼에는 우유가 들어간다”, “우유는 유제품이다”처럼 짧은 줄을 적어 두면, 적지 않은 것까지 알아낼 수 있습니다. 이 페이지에서는 작은 카페 하나를 놓고 다섯 단계로 직접 만들어 봅니다.</p>
+<div class="kpis">
+<div class="kpi m"><b>1</b><span>끝까지 붙잡을 손님 질문</span></div>
+<div class="kpi"><b id="kN">20</b><span>예시 카페의 점(이름)</span></div>
+<div class="kpi g"><b id="kE">21</b><span>직접 적은 줄</span></div>
+<div class="kpi a"><b id="kD">17</b><span>적지 않았는데 알아낸 줄</span></div>
+<div class="kpi r"><b>5</b><span>단계</span></div>
+</div>
+<p class="foot">숫자는 이 페이지의 예시 카페를 화면에서 직접 센 값입니다. 메뉴와 재료는 설명을 위해 핵심만 적은 가상의 것입니다.</p>
+@doc:e08|오늘은 정의부터 외우지 않습니다. 손님 질문 하나를 들고 시작해서, 답이 나오면 그때 이름을 붙이죠.
+</header>
+
+<section id="start" class="narrow">
+<div class="three">
+<h2 style="font-size:22px;margin-bottom:6px">처음 오신 분께 — 이 페이지를 3줄로</h2>
+<ol>
+<li><b>무엇을:</b> <span class="jt" data-tip="무엇이 어느 묶음에 속하고 서로 어떤 사이인지를, 사람과 컴퓨터가 같은 뜻으로 읽게 적어 둔 약속.">온톨로지</span>를 카페 메뉴로 한 줄씩 만들어 봅니다.</li>
+<li><b>왜 중요한가:</b> 답을 하나하나 적는 대신 ‘사이’를 적어 두면, 새 메뉴와 새 질문이 와도 이어서 답할 수 있습니다.</li>
+<li><b>업무에서는:</b> 부서마다 다르게 부르는 상품·설비·고객 이름을 맞추고, AI가 낸 답의 근거를 되짚을 때 씁니다.</li>
+</ol>
+<p class="free" style="margin:4px 0 0">코드·수식을 몰라도 됩니다. 버튼만 눌러 보세요.</p>
+</div>
+<details><summary>영어 약어 풀이 (눌러서 펼치기)</summary>
+<div class="tw"><table class="tb"><tr><th>약어</th><th>풀어 쓰면</th><th>한 줄 뜻</th></tr>
+<tr><td>AI</td><td>Artificial Intelligence</td><td>사람처럼 판단하는 프로그램을 통틀어 부르는 말</td></tr>
+<tr><td>LLM</td><td>Large Language Model</td><td>글을 읽고 쓰는 대형 언어 모델</td></tr>
+<tr><td>RDF</td><td>Resource Description Framework</td><td>“누가 — 무슨 사이 — 무엇” 세 조각으로 적는 웹 표준</td></tr>
+<tr><td>OWL</td><td>Web Ontology Language</td><td>묶음과 규칙까지 적을 수 있는 온톨로지 언어</td></tr>
+<tr><td>CSV</td><td>Comma-Separated Values</td><td>쉼표로 나눠 적은 표. 엑셀에서 열린다</td></tr>
+</table></div></details>
+</section>
+
+<section id="cast">
+<h2>등장인물</h2>
+<div class="cast">
+<div class="c"><img data-s="doc_e08" alt=""><b style="color:var(--c-doc)">박사</b><small>손님 질문을 받아 와 정리해 줍니다</small></div>
+<div class="c"><img data-s="asst_e13" alt=""><b style="color:var(--c-asst)">조수 하루</b><small>독자 대신 묻고, 숫자를 셉니다</small></div>
+<div class="c"><img data-s="fly_e09" alt=""><b style="color:var(--c-fly)">초파리 연구원</b><small>“정말?” 하고 빈틈을 짚습니다</small></div>
+<div class="c"><img data-s="robo_e13" alt=""><b style="color:var(--c-robo)">주판봇</b><small>많이 적는 걸 좋아하고, 늘 확신합니다</small></div>
+</div>
+<p class="foot" style="margin-top:10px">점선 밑줄 단어에 마우스를 올리거나 누르면 뜻이 나옵니다.</p>
+</section>
+
+<section id="why">
+<h2>왜 메모 한 장이 필요한가</h2>
+<div class="steps">
+<div><b>① 메뉴판에는 답이 없다</b>메뉴판에는 이름과 가격만 있습니다. “우유가 들었나요?”에 답하는 건 직원의 머릿속입니다.</div>
+<div><b>② 이름만 보면 틀린다</b>두유에는 ‘유’가 들어가지만 유제품이 아닙니다. 치즈케이크에는 ‘우유’라는 글자가 없지만 유제품이 들어갑니다.</div>
+<div><b>③ 답을 다 적자니 끝이 없다</b>메뉴마다, 질문마다 답을 적으면 메뉴 100개에 질문 10개만 되어도 1,000개입니다.</div>
+</div>
+@asst:e09|직원이 바뀌면 답도 바뀌겠네요. 머릿속에 있는 걸 밖으로 꺼내 적어야겠어요.
+</section>
+
+<section id="big">
+<h2>큰 그림 — 다섯 단계가 이어지는 길</h2>
+<div class="spine s5">
+<div style="border-color:var(--stain)"><span class="n">① 나누기</span><b>묶음</b>비슷한 것끼리 이름표를 붙인다</div>
+<div style="border-color:var(--info)"><span class="n">② 적기</span><b>한 줄</b>둘 사이를 세 조각으로 적는다</div>
+<div style="border-color:var(--gfp)"><span class="n">③ 잇기</span><b>알아내기</b>적지 않은 사실을 찾는다</div>
+<div style="border-color:var(--amber)"><span class="n">④ 확인하기</span><b>AI 초안</b>AI가 적고 사람이 채점한다</div>
+<div style="border-color:var(--eye)"><span class="n">⑤ 쓰기</span><b>읽기</b>질문을 던져 답을 꺼낸다</div>
+</div>
+<p class="foot" style="margin-top:12px">앞 단계에서 못 하는 일이 다음 단계의 이유가 됩니다. 중간에 막히면 그 단계의 실험만 눌러 보고 넘어가도 괜찮아요.</p>
+</section>
+
+<!-- ① -->
+<section class="lv" id="lv1">
+<h2><span class="hexno">1</span>묶음 만들기 — 이름 말고 정체로 나눈다</h2>
+<div class="tags"><span class="tag">방법: 클래스(묶음) 정하기</span><span class="tag d">일상: 냉장고 정리</span></div>
+@doc:e07|새 직원이 “두유는 우유 옆에 두면 되죠?”라고 묻습니다. 뭐라고 답할까요?
+<div class="twobox">
+<div class="why"><h4>왜 이 방법을 쓰나</h4>
+<p><b>문제 상황</b> — 손님은 “우유”라고 말하지만, 실제로 궁금한 것은 버터와 치즈까지 포함한 ‘유제품’입니다.</p>
+<p><b>이름만 볼 때의 한계</b> — 글자로 찾으면 두유가 걸리고, 버터는 빠집니다.</p>
+<p><b>해법</b> — 이름이 아니라 정체를 보고 묶음을 만듭니다. 묶음 이름과 “무엇이 들어오는지”를 먼저 약속합니다.</p>
+<div class="easy">쉽게 말하면: 봉지 색깔이 아니라 내용물로 냉장고를 정리합니다.</div></div>
+<div class="mathq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+@@asst:e04|재료를 빠짐없이 나눴는지는 어떻게 확인해요?
+<p><b>학교 수학으로 보면</b> — 집합의 원소 세기입니다. 겹치지 않게 나눴다면, 묶음마다 센 개수를 더했을 때 전체와 같아야 합니다.</p>
+<div class="eq"><b>전체</b> = <em>묶음 1</em> + <em>묶음 2</em> + <em>묶음 3</em></div>
+<p><b>숫자로 한 번 해 보기</b> — 아래 실험의 재료는 8개입니다. 유제품 3개, 식물성 음료 3개, 카페인 재료 2개. 3 + 3 + 2 = 8이라 빠진 재료가 없습니다.</p>
+@@asst:e01|더해서 7이면 하나를 빠뜨린 거네요. 9면 하나를 두 번 센 거고요.
+</div></div>
+<div class="pair"><div class="fly"><h4>일상으로 치면</h4>냉장고에 ‘반찬’, ‘음료’, ‘양념’ 자리를 정해 두면, 새로 사 온 것도 어디에 둘지 바로 압니다. 자리에는 정해 둔 규칙도 따라옵니다.</div>
+<div class="nn"><h4>온톨로지에서는</h4>묶음을 <span class="jt" data-tip="공통점이 있는 것들을 모아 부르는 이름. 예: 유제품, 회전기기, 고객.">클래스</span>, 그 안의 하나하나를 <span class="jt" data-tip="묶음에 속하는 실제의 하나. 예: 우리 가게 1번 냉장고.">개체</span>라고 부릅니다. 여기서는 단순하게 재료 이름 하나를 점 하나로 봅니다.</div></div>
+<div class="talk">
+@robo:e12|‘유’ 자가 들어가면 전부 유제품! 글자로 찾으면 1초면 끝나요!
+@fly:e07|그럼 두유는? 버터는? 하나씩 눌러 봐.
+</div>
+<div class="panel" id="p1"><div class="ptitle">실험 1 · 재료 8개를 세 묶음으로 나누기</div>
+<div id="p1list"></div>
+<div class="ctrl"><button class="bt" id="p1name">주판봇 방식(글자)으로 나누기</button><button class="bt" id="p1reset">처음으로</button></div>
+<div class="kpis k3"><div class="kpi m"><b id="p1done">0 / 8</b><span>나눈 재료</span></div><div class="kpi g"><b id="p1ok">0</b><span>맞은 재료</span></div><div class="kpi a"><b id="p1sum">0 + 0 + 0</b><span>유제품 + 식물성 + 카페인</span></div></div>
+<div class="insight" aria-live="polite"><p id="p1msg">재료마다 묶음 하나를 눌러 보세요.</p></div>
+</div>
+<div class="explain"><h4>풀이</h4><ol>
+<li>글자로 나누면 두유와 코코넛밀크가 유제품으로 가고, 버터와 크림치즈는 갈 곳을 잃습니다.</li>
+<li>묶음은 정답이 하나로 정해져 있지 않습니다. 손님 질문이 “우유가 든 것”이라 유제품 묶음이 필요했을 뿐, 질문이 “차가운 것”이라면 다른 묶음을 만들었을 겁니다.</li>
+<li>해석: 묶음을 정하기 전에 “어떤 질문에 답할 것인가”부터 적습니다. 이 질문을 <span class="jt" data-tip="이 온톨로지가 답할 수 있어야 하는 질문. 만들 범위를 정하고, 다 만든 뒤 시험 문제로도 쓴다.">역량 질문</span>이라고 부릅니다.</li>
+</ol><p class="lim">이 단계의 한계: 우유가 유제품인 건 알겠는데, 어느 메뉴에 들어가는지는 아직 모릅니다.</p></div>
+<div class="quiz" data-q="1"></div>
+</section>
+
+<!-- ② -->
+<section class="lv" id="lv2">
+<h2><span class="hexno">2</span>한 줄 쓰기 — 누가, 무슨 사이, 무엇</h2>
+<div class="tags"><span class="tag">방법: 트리플(세 조각 문장)</span><span class="tag d">일상: 가족 관계 설명하기</span></div>
+@doc:e07|두 부서가 같은 상품을 다른 이름으로 부릅니다. 데이터를 합치면 무슨 일이 생길까요?
+<div class="twobox">
+<div class="why"><h4>왜 이 방법을 쓰나</h4>
+<p><b>문제 상황</b> — “라떼는 우유 넣은 커피죠”라고 자유롭게 적으면, 사람마다 문장이 다릅니다.</p>
+<p><b>앞 방법의 한계</b> — 묶음만으로는 메뉴와 재료 사이를 적을 수 없습니다.</p>
+<p><b>해법</b> — 문장을 늘 세 조각으로 적습니다. 그리고 ‘사이’를 나타내는 말은 몇 개만 정해서 모두가 똑같이 씁니다.</p>
+<div class="easy">쉽게 말하면: “민수 — 형이다 — 지수”처럼, 이름 둘과 사이 하나만 적습니다.</div></div>
+<div class="mathq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+@@asst:e04|어떤 사이에 무엇이 올지까지 꼭 정해야 해요?
+<p><b>학교 수학으로 보면</b> — 경우의 수, 곱의 법칙입니다. 만들 수 있는 문장이 몇 개인지 세어 봅니다.</p>
+<div class="eq">모든 문장 = <em>앞 이름</em> × <i>사이</i> × <b>뒤 이름</b></div>
+<p><b>숫자로 한 번 해 보기</b> — 메뉴 3, 재료 4, 묶음 3이면 이름은 10개, 사이는 2개입니다. 아무렇게나 쓰면 10 × 2 × 10 = 200문장. “들어간다는 메뉴 → 재료, 종류이다는 재료 → 묶음”이라고 정하면 3 × 4 + 4 × 3 = 24문장만 남습니다.</p>
+@@asst:e01|약속 두 줄로 말이 안 되는 문장 176개를 미리 막은 거네요!
+</div></div>
+<div class="triple" aria-label="세 조각 예시"><span class="s">카페라떼</span><span class="p">들어간다</span><span class="o">우유</span></div>
+<div class="pair"><div class="fly"><h4>일상으로 치면</h4>가족을 소개할 때 “엄마의 언니의 아들”이라고 길게 말하지 않고 “이종사촌”이라고 합니다. 모두가 아는 관계 이름이 있으면 짧게 통합니다.</div>
+<div class="nn"><h4>온톨로지에서는</h4>이 세 조각을 <span class="jt" data-tip="주어 — 서술어 — 목적어 세 조각으로 된 사실 한 줄. 그래프에서 화살표 하나가 된다.">트리플</span>이라고 부릅니다. 앞뒤 이름은 점이 되고, 사이는 화살표가 됩니다. 줄이 모이면 그림이 그려집니다.</div></div>
+<div class="talk">
+@robo:e16|모양만 맞으면 다 사실이죠! 많이 적을수록 좋아요!
+@fly:e09|모양이 맞는 것과 사실인 건 달라. “버터는 카페인 재료”를 넣어 봐.
+</div>
+<div class="panel" id="p2"><div class="ptitle">실험 2 · 세 조각 골라 한 줄 쓰기 — 미션: 카페라떼에서 유제품까지 화살표를 이으세요</div>
+<div class="ctrl"><select id="p2s" aria-label="앞 이름"></select><select id="p2r" aria-label="사이"></select><select id="p2o" aria-label="뒤 이름"></select><button class="bt primary" id="p2add">한 줄 적기</button><button class="bt" id="p2reset">지우기</button></div>
+<div class="gbox"><svg id="g2" viewBox="0 0 640 250" role="img" aria-label="적은 줄이 화살표로 그려지는 그림"></svg></div>
+<div class="kpis k3"><div class="kpi g"><b id="p2n">0</b><span>적은 줄</span></div><div class="kpi r"><b id="p2x">0</b><span>모양이 틀려 막힌 줄</span></div><div class="kpi m"><b id="p2m">아직</b><span>미션</span></div></div>
+<div class="insight" aria-live="polite"><p id="p2msg">세 조각을 고르고 ‘한 줄 적기’를 눌러 보세요.</p></div>
+</div>
+<div class="explain"><h4>풀이</h4><ol>
+<li>“우유 — 들어간다 — 카페라떼”는 막힙니다. 화살표에는 방향이 있고, ‘들어간다’는 메뉴에서 재료로 가기로 약속했기 때문입니다.</li>
+<li>“버터 — 종류이다 — 카페인 재료”는 모양은 맞아서 통과하지만 사실이 아닙니다. 컴퓨터는 모양을 확인하고, 사실은 사람이 확인합니다.</li>
+<li>해석: 업무에서는 관계 이름을 늘리기 전에, 이미 있는 이름으로 적을 수 있는지부터 봅니다. ‘포함’, ‘들어감’, ‘구성’을 섞어 쓰면 같은 사실이 셋으로 갈라집니다.</li>
+</ol><p class="lim">이 단계의 한계: 적은 줄만 보면 “카페라떼에 유제품이 들었다”는 말은 어디에도 없습니다.</p></div>
+<div class="quiz" data-q="2"></div>
+</section>
+
+<!-- ③ -->
+<section class="lv" id="lv3">
+<h2><span class="hexno">3</span>적지 않은 것 알아내기 — 화살표를 따라간다</h2>
+<div class="tags"><span class="tag">방법: 추론</span><span class="tag d">일상: 할머니의 할머니</span></div>
+@doc:e09|메뉴가 하나 늘었습니다. 손님 질문마다 답을 다시 적어야 할까요, 한 줄이면 될까요?
+<div class="twobox">
+<div class="why"><h4>왜 이 방법을 쓰나</h4>
+<p><b>문제 상황</b> — 손님은 “유제품이 든 메뉴”를 묻는데, 우리가 적은 건 “라떼에 우유”와 “우유는 유제품”뿐입니다.</p>
+<p><b>앞 방법의 한계</b> — 적은 줄을 하나씩 찾아보는 것만으로는 답이 나오지 않습니다.</p>
+<p><b>해법</b> — 규칙을 하나 더합니다. “메뉴에 어떤 재료가 들어가고 그 재료가 어떤 묶음이면, 메뉴에 그 묶음도 들어간 것으로 본다.” 이제 화살표를 이어 갈 수 있습니다.</p>
+<div class="easy">쉽게 말하면: “엄마의 엄마는 할머니”라는 규칙 하나로 온 가족의 할머니를 찾습니다.</div></div>
+<div class="mathq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+@@asst:e09|“우유가 들었으면 유제품이 들었다”는 얼마나 확실한 거예요?
+<p><b>학교 수학으로 보면</b> — 조건부 확률입니다. “우유가 든 메뉴만 모아 놓고, 그중 유제품이 든 메뉴의 비율”을 셉니다. 세로줄 | 은 “~을 알았을 때”라고 읽습니다.</p>
+<div class="eq">P(<b>유제품</b> | <em>우유</em>) = 우유도 유제품도 든 메뉴 수 ÷ <em>우유가 든 메뉴 수</em></div>
+<p><b>숫자로 한 번 해 보기</b> — 우유가 든 메뉴는 카페라떼·말차라떼 2개, 둘 다 유제품이 들었으니 2 ÷ 2 = 1. 늘 맞는 규칙입니다. 거꾸로 유제품이 든 메뉴 4개 중 우유가 든 건 2개라 2 ÷ 4 = 0.5입니다.</p>
+@@asst:e24|방향을 바꾸니 1이 0.5가 됐어요. 화살표를 거꾸로 읽으면 안 되겠네요!
+</div></div>
+<div class="pair"><div class="fly"><h4>일상으로 치면</h4>서울이 한국에 있고 한국이 아시아에 있으면, 서울은 아시아에 있습니다. 아무도 따로 적지 않았지만 모두 압니다.</div>
+<div class="nn"><h4>온톨로지에서는</h4>이렇게 적은 줄과 규칙에서 새 줄을 끌어내는 일을 <span class="jt" data-tip="적어 둔 사실과 규칙을 이어, 적지 않은 사실을 끌어내는 일.">추론</span>이라고 합니다. 규칙이 없으면 추론도 없습니다. 한 줄만 적었는데 답이 따라오는 건, 그 규칙을 누군가 먼저 적어 두었기 때문입니다.</div></div>
+<div class="talk">
+@robo:e12|적혀 있지 않으면 안 든 거예요! 오늘의 쿠키에는 유제품 없음!
+@fly:e07|재료를 안 적은 거잖아. ‘없다’와 ‘모른다’는 달라. 줄을 하나 꺼 보고 답이 어떻게 바뀌는지 봐.
+</div>
+<div class="panel" id="p3"><div class="ptitle">실험 3 · “유제품이 든 메뉴는?” — 줄을 켜고 끄면 답이 바뀝니다</div>
+<div class="ctrl"><div class="group" id="p3tog"><span class="glabel">적어 둔 줄</span></div></div>
+<div class="ctrl"><button class="bt primary" id="p3new">새 메뉴 ‘귀리라떼’ 올리기</button><button class="bt" id="p3cookie">‘오늘의 쿠키’ 재료 적기 (버터)</button><button class="bt" id="p3reset">처음으로</button></div>
+<div id="p3menus" class="mlist"></div>
+<div class="kpis k4"><div class="kpi"><b id="p3w">0</b><span>적은 줄</span></div><div class="kpi a"><b id="p3d">0</b><span>알아낸 줄</span></div><div class="kpi g"><b id="p3no">0</b><span>권해도 되는 메뉴</span></div><div class="kpi r"><b id="p3un">0</b><span>모름</span></div></div>
+<div class="insight" aria-live="polite"><p id="p3msg">메뉴를 누르면 왜 그렇게 답했는지 길을 보여 줍니다.</p></div>
+</div>
+<div class="explain"><h4>풀이</h4><ol>
+<li>‘크림치즈는 유제품’ 줄을 끄면 치즈케이크는 “안 들었음”이 아니라 “모름”이 됩니다. 크림치즈의 정체를 잃어버렸기 때문입니다.</li>
+<li>귀리라떼를 올릴 때는 재료만 적었습니다. 유제품인지 아닌지는 따로 적지 않았는데도 답이 나옵니다.</li>
+<li>답을 누르면 거쳐 온 길이 나옵니다. “왜?”라고 물었을 때 근거를 보여 줄 수 있다는 점이 업무에서 큰 장점입니다.</li>
+<li>웹 온톨로지 표준(OWL)은 적혀 있지 않은 것을 ‘거짓’이 아니라 ‘아직 모름’으로 봅니다<sup>[2]</sup>. 이 실험은 “재료를 다 적었고, 묶음끼리 겹치지 않는다”고 약속한 메뉴만 ‘안 들었음’으로 답하게 했습니다.</li>
+</ol><p class="lim">이 단계의 한계: 줄이 많아지면 손으로 다 적기 어렵습니다. 메뉴가 1,000개면 누가 적을까요?</p></div>
+<p class="foot">이 실험은 원리를 보여 주는 가상의 메뉴입니다. 실제로 알레르기가 있다면 매장의 성분 표시와 직원에게 직접 확인하세요.</p>
+<div class="quiz" data-q="3"></div>
+</section>
+
+<!-- ④ -->
+<section class="lv" id="lv4">
+<h2><span class="hexno">4</span>AI가 적고, 사람이 채점한다</h2>
+<div class="tags"><span class="tag">방법: LLM으로 초안 뽑기 · 검수</span><span class="tag d">일상: 신입의 첫 보고서</span></div>
+@doc:e07|AI가 문서 100장을 읽고 표를 만들어 왔습니다. 그대로 결재를 올려도 될까요?
+<div class="twobox">
+<div class="why"><h4>왜 이 방법을 쓰나</h4>
+<p><b>문제 상황</b> — 레시피 메모는 이미 있는데, 세 조각으로 옮겨 적을 시간이 없습니다.</p>
+<p><b>앞 방법의 한계</b> — 사람이 손으로 적으면 정확하지만 느립니다. 그래서 오랫동안 큰 조직만 온톨로지를 만들었습니다.</p>
+<p><b>해법</b> — AI에게 초안을 맡기고 사람은 채점합니다. 글에서 뽑은 줄은 실선, AI가 짐작해 더한 줄은 점선으로 나눠 두면 어디부터 볼지 정하기 쉽습니다.</p>
+<div class="easy">쉽게 말하면: 손이 빠른 신입에게 초안을 맡기고, 선배가 빨간 펜을 듭니다.</div></div>
+<div class="mathq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+@@asst:e09|AI 초안을 얼마나 믿어도 되는지, 숫자로 말할 수 있어요?
+<p><b>학교 수학으로 보면</b> — 비율입니다. AI가 적은 줄 가운데 맞은 줄이 얼마나 되는지 나눕니다. 이 비율을 정밀도라고 부릅니다.</p>
+<div class="eq"><b>정밀도</b> = 맞은 줄 ÷ <em>AI가 적은 모든 줄</em></div>
+<p><b>숫자로 한 번 해 보기</b> — 아래 초안은 12줄이고 맞은 줄은 8줄입니다. 8 ÷ 12 = 0.67. 실선만 보면 9줄 중 8줄이라 0.89, 점선 3줄은 맞다고 확인된 줄이 하나도 없습니다.</p>
+@@asst:e13|점선부터 보는 게 빠르겠네요. 그래도 실선에 틀린 게 하나 있으니 안 볼 수는 없고요.
+</div></div>
+<div class="pair"><div class="fly"><h4>일상으로 치면</h4>번역기를 돌린 메일을 그대로 보내지 않고 한 번 읽어 봅니다. 대부분 맞지만, 틀린 한 줄이 이름이나 금액일 수 있으니까요.</div>
+<div class="nn"><h4>온톨로지에서는</h4>틀린 한 줄은 거기서 끝나지 않습니다. 추론이 그 줄을 이어 받아 틀린 답을 여러 개 만듭니다. 그래서 검수가 추론보다 먼저입니다.</div></div>
+<div class="panel" style="background:var(--panel)"><div class="ptitle">카페 사장님의 레시피 메모</div>
+<p style="margin:0">카페라떼는 에스프레소에 우유를 넣습니다. 두유라떼는 우유 대신 두유를 넣습니다. 말차라떼는 말차와 우유로 만듭니다. 버터쿠키에는 버터가 들어갑니다. 우유와 버터는 유제품입니다.</p></div>
+<div class="talk">
+@robo:e16|12줄이나 뽑았어요! 전부 등록하죠!
+@fly:e07|잠깐. 두유라떼에 우유가 들어간다고 적혀 있는데?
+</div>
+<div class="judge" id="judge"><h4>AI 판단 코너 · 실험 4 — AI 초안 12줄을 채점해 보세요</h4>
+<div id="p4list"></div>
+<div class="ctrl"><button class="bt" id="p4all">정답 채점 보기</button><button class="bt" id="p4reset">처음으로</button></div>
+<div class="kpis k3"><div class="kpi m"><b id="p4done">0 / 12</b><span>채점한 줄</span></div><div class="kpi g"><b id="p4ok">0</b><span>제대로 채점한 줄</span></div><div class="kpi a"><b id="p4rec">0개</b><span>손님에게 권할 메뉴</span></div></div>
+<div class="insight" aria-live="polite" style="background:#fff"><p id="p4msg"></p></div>
+</div>
+<div class="explain"><h4>풀이</h4><ol>
+<li>“우유 대신 두유”에서 AI는 ‘우유’라는 단어를 보고 줄을 하나 더 만들었습니다. 글에서 뽑은 실선도 틀릴 수 있습니다.</li>
+<li>“두유는 유제품”은 글에 없는 말입니다. 이름이 비슷해 짐작한 줄이고, 사실이 아닙니다.</li>
+<li>“버터쿠키에 우유”는 맞을 수도 있습니다. 메모만으로는 알 수 없으니, 지우지 말고 사장님께 물어볼 줄로 남깁니다.</li>
+<li>해석: 채점 전에는 두유라떼까지 ‘유제품 든 메뉴’로 답해 권할 메뉴가 0개였습니다. 틀린 두 줄을 고치자 두유라떼를 권할 수 있게 됐습니다.</li>
+</ol><p class="foot" style="margin:8px 0">여기서는 단순하게 봤습니다. 메모에 재료를 다 적었다고 보고, ‘확인 필요’로 둔 줄은 아직 지우지 않은 것으로 계산합니다.</p><p class="lim">이 단계의 한계: 줄이 수백 개가 되면 목록만으로는 어디가 비었고 어디가 중요한지 보이지 않습니다.</p></div>
+<div class="quiz" data-q="4"></div>
+</section>
+
+<!-- ⑤ -->
+<section class="lv" id="lv5">
+<h2><span class="hexno">5</span>그림은 질문을 던져서 읽는다</h2>
+<div class="tags"><span class="tag">방법: 그래프 읽기</span><span class="tag d">일상: 지하철 노선도</span></div>
+@doc:e07|회의에서 실뭉치 같은 그림이 나왔습니다. 무엇부터 물어보면 좋을까요?
+<div class="twobox">
+<div class="why"><h4>왜 이 방법을 쓰나</h4>
+<p><b>문제 상황</b> — 점과 선을 한꺼번에 그리면 멋있지만, 무엇을 봐야 할지 모릅니다.</p>
+<p><b>앞 방법의 한계</b> — 줄을 하나씩 채점하는 것만으로는 전체 모양이 보이지 않습니다.</p>
+<p><b>해법</b> — 질문을 하나 고르고 그 답만 밝힙니다. 이웃, 길, 중심, 다리, 빈 곳. 다섯 가지면 대부분의 그림을 읽을 수 있습니다.</p>
+<div class="easy">쉽게 말하면: 노선도를 외우지 않고, “여기서 강남역까지”만 찾습니다.</div></div>
+<div class="mathq"><h4>수학 수식을 어려워하는 조수가 대신 물어봅니다</h4>
+@@asst:e09|그림이 빽빽한지 성긴지는 어떻게 말해요?
+<p><b>학교 수학으로 보면</b> — 평균입니다. 선 하나에는 끝이 두 개 있으니, 선의 수에 2를 곱해 점의 수로 나누면 점 하나에 선이 평균 몇 개 붙었는지 나옵니다.</p>
+<div class="eq"><b>평균 연결 수</b> = 2 × <em>선의 수</em> ÷ <i>점의 수</i></div>
+<p><b>숫자로 한 번 해 보기</b> — 예시 카페는 점 20개, 선 21개입니다. 2 × 21 ÷ 20 = 2.1. 점 하나가 평균 두 곳과 이어진 성긴 그림입니다.</p>
+@@asst:e01|평균이 2.1인데 유제품은 4개나 붙어 있네요. 그래서 눈에 띄는 거였어요.
+</div></div>
+<div class="pair"><div class="fly"><h4>일상으로 치면</h4>노선도에서 역 사이 거리는 실제와 다릅니다. 그래도 쓸모가 있는 건, 무엇이 무엇과 이어졌는지만 맞으면 되기 때문입니다.</div>
+<div class="nn"><h4>온톨로지에서는</h4>점의 자리에는 뜻이 없고 연결에만 뜻이 있습니다. 아무것과도 이어지지 않은 점(섬)은 “아직 안 적었어요”라는 신호입니다.</div></div>
+<div class="talk">
+@robo:e12|점이 많고 화려할수록 좋은 그림이에요!
+@fly:e07|질문을 하나 눌러 봐. 답은 그림이 아니라 아래 목록에 나와.
+</div>
+<div class="panel" id="p5"><div class="ptitle">실험 5 · 같은 그림에 다섯 가지 질문 던지기</div>
+<div class="ctrl"><div class="group" id="p5q"></div></div>
+<div class="gbox"><svg id="g5" viewBox="0 0 640 430" role="img" aria-label="예시 카페 온톨로지 그림. 왼쪽부터 메뉴, 재료, 묶음"></svg></div>
+<div class="insight" aria-live="polite"><p id="p5msg"></p></div>
+<p class="foot" style="margin:6px 0 0">‘이웃’ 질문에서는 그림의 이름을 눌러 다른 점을 고를 수 있습니다. 화면이 좁으면 그림을 옆으로 밀어 보세요.</p>
+</div>
+<div class="explain"><h4>풀이</h4><ol>
+<li>다섯 질문의 답은 모두 목록이나 숫자입니다. 사람은 그 목록을 보고 일합니다.</li>
+<li>‘빈 곳’을 누르면 오늘의 쿠키가 나옵니다. 다음에 할 일이 “주방에 재료를 물어본다”로 정해집니다.</li>
+<li>‘다리’는 끊기면 그림이 둘로 갈라지는 선입니다. 하나만 틀려도 여러 답이 끊기니 먼저 확인할 줄입니다.</li>
+</ol><p class="lim">이 단계의 한계: 온톨로지가 늘 가장 좋은 방법은 아닙니다. 작은 가게라면 정답표 한 장이 나을 수도 있습니다. 대결로 확인해 봅니다.</p></div>
+<div class="quiz" data-q="5"></div>
+</section>
+
+<!-- duel -->
+<section class="lv" id="duel">
+<h2>대결 — 정답표 vs 온톨로지, 누가 덜 적을까?</h2>
+<p>주판봇은 <b>정답표</b>를 만듭니다. 메뉴마다, 질문마다 “든다/안 든다”를 직접 적습니다. 초파리 연구원은 <b>온톨로지</b>를 만듭니다. 메뉴의 재료, 재료의 묶음, 질문마다 규칙 하나를 적습니다. 적어야 할 양이 적은 쪽이 이깁니다.</p>
+<div class="duel">
+<div class="head"><div><img data-s="fly_e08" alt=""><br><b style="color:var(--c-fly)">초파리 연구원</b><br><small>온톨로지</small></div><div class="vs">VS</div><div><img data-s="robo_e16" alt="" id="dRobo"><br><b style="color:var(--c-robo)">주판봇</b><br><small>정답표</small></div></div>
+<div class="cards"><div class="card f">줄 수 = 메뉴 × 3(재료) + 재료(묶음 한 줄씩) + 질문(규칙 한 줄씩)</div><div class="card r">줄 수 = 메뉴 × 질문</div></div>
+<div class="ctrl"><span class="glabel">먼저 맞혀 보기 — 두 조건을 모두 이기는 쪽은?</span><button class="bt" data-g="f">온톨로지</button><button class="bt" data-g="r">정답표</button><button class="bt" data-g="n">하나씩 이긴다</button></div>
+<div class="ctrl"><button class="bt primary" id="dgo">결과 보기</button></div>
+<div id="dres" hidden>
+<h3>조건 A · 작은 가게 — 메뉴 8, 재료 10, 질문 1</h3><div id="dA"></div>
+<h3>조건 B · 큰 가게 — 메뉴 100, 재료 30, 질문 10</h3><div id="dB"></div>
+<div class="verdict" id="dv"></div>
+<h3>조건 바꿔 보기</h3>
+<div class="ctrl"><div class="group"><span class="glabel">메뉴</span><input type="range" id="dM" min="5" max="200" step="5" value="50" aria-label="메뉴 수"><span class="val" id="dMv"></span></div><div class="group"><span class="glabel">재료</span><input type="range" id="dI" min="5" max="60" step="5" value="20" aria-label="재료 수"><span class="val" id="dIv"></span></div><div class="group"><span class="glabel">질문</span><input type="range" id="dQ" min="1" max="20" value="4" aria-label="질문 수"><span class="val" id="dQv"></span></div></div>
+<div id="dC"></div><div class="insight"><p id="dmsg"></p></div>
+</div></div>
+<p class="foot">메뉴 하나에 재료 3개, 재료마다 묶음 한 줄, 질문마다 규칙 한 줄이라고 가정한 설명용 계산입니다. 실제로는 이름을 맞추고 검수하는 시간도 듭니다.</p>
+<div class="quiz" data-q="6"></div>
+</section>
+
+<section id="sum" class="lv">
+<h2>정리</h2>
+<div class="tw"><table class="tb cmp">
+<tr><th>단계</th><th>하는 일</th><th>전문가가 부르는 이름</th><th>수학으로 보면</th><th>기억할 한 줄</th></tr>
+<tr><td>① 나누기</td><td>정체가 같은 것끼리 묶는다</td><td>클래스 · 개체</td><td>집합 나누기 (정보집합)</td><td>질문이 묶음을 정한다</td></tr>
+<tr><td>② 적기</td><td>세 조각으로 한 줄씩 적는다</td><td>트리플 · 관계</td><td>경우의 수, 같은 말 고르기 (조정 게임)</td><td>모양은 컴퓨터가, 사실은 사람이</td></tr>
+<tr><td>③ 잇기</td><td>화살표를 따라 새 사실을 찾는다</td><td>추론</td><td>조건부 확률 = 1</td><td>‘없다’와 ‘모른다’는 다르다</td></tr>
+<tr><td>④ 확인하기</td><td>AI 초안을 채점한다</td><td>온톨로지 학습 · 검수</td><td>비율 (정밀도)</td><td>점선부터, 실선도</td></tr>
+<tr><td>⑤ 읽기</td><td>질문을 골라 답을 꺼낸다</td><td>지식 그래프 질의</td><td>연결과 빈 곳 (그래프 · 위상)</td><td>답은 그림이 아니라 목록</td></tr>
+</table></div>
+<h3>그래서 온톨로지가 뭐냐고 물으면</h3>
+<p><b>“무엇이 어느 묶음에 속하고 서로 어떤 사이인지, 사람과 컴퓨터가 같은 뜻으로 읽게 적어 둔 약속”</b>이라고 답하면 됩니다. 학계에서 널리 인용하는 정의는 1993년 톰 그루버의 것으로, 개념들을 어떻게 볼지 밝혀 적은 명세라는 뜻입니다<sup>[1]</sup>. 그 약속에 실제 사실을 채운 것을 <b>지식 그래프</b>라고 부릅니다.</p>
+<h3>업무로 옮기면</h3>
+<div class="tw"><table class="tb"><tr><th>카페에서는</th><th>공장에서는</th><th>회사에서는</th></tr>
+<tr><td>우유 → 유제품</td><td>펌프 → 회전기기</td><td>정기예금 → 수신상품</td></tr>
+<tr><td>라떼에 우유가 들어간다</td><td>1호기에 베어링이 들어간다</td><td>고객이 상품에 가입했다</td></tr>
+<tr><td>유제품이 든 메뉴는?</td><td>베어링이 멈추면 영향받는 설비는?</td><td>수신상품에 가입한 고객은?</td></tr></table></div>
+<h3>비유의 한계</h3>
+<p>카페 예시는 관계가 두 가지뿐이고 “늘 맞는 규칙”만 썼습니다. 현실에는 “진동이 크면 대개 베어링 문제”처럼 대체로만 맞는 관계가 많습니다. 그런 줄에는 규칙이 아니라 확률을 붙여 적습니다. 예를 들어 펌프가 회전기기라는 건 약속이지만, “펌프는 모터로 돌아간다”는 엔진으로 돌리는 펌프도 있으니 늘 맞는 말이 아닙니다.</p>
+<div class="memo9"><b>이어 읽기</b> — 왜 요즘 다시 주목받는지는 <a href="https://adminmrobo.github.io/ontology_trend_report/">왜 지금 온톨로지인가</a>, 그림으로 그리는 법은 <a href="https://adminmrobo.github.io/ontology_kg_vfx/">온톨로지를 VFX로 그리면</a>, 큰 지도를 뜯어보는 법은 <a href="https://adminmrobo.github.io/ontology_second_barin_os/">두 번째 뇌의 지도를 뜯어보면</a>에서 이어집니다.</div>
+</section>
+
+<section id="mine" class="lv">
+<h2>내 것 만들기 — 내 분야로 한 장</h2>
+<p>이제 여러분 차례입니다. 답하고 싶은 질문 하나를 적고, 그 질문에 필요한 줄만 적어 보세요. 다섯 줄이면 충분합니다. 여기 적은 내용은 저장되거나 어디로 보내지지 않습니다.</p>
+<div class="panel" id="p6"><div class="ptitle">실습 · 질문 하나, 줄 다섯 개</div>
+<label class="glabel" for="mq">① 내가 답하고 싶은 질문</label>
+<input class="tin" id="mq" value="베어링이 멈추면 어떤 설비가 영향을 받나?">
+<label class="glabel" for="mt">② 한 줄에 하나씩: 앞 이름, 사이, 뒤 이름 (쉼표로 나누기)</label>
+<textarea class="tin" id="mt" rows="7" spellcheck="false">1호 펌프, 종류이다, 펌프
+펌프, 종류이다, 회전기기
+1호 펌프, 부품이다, 베어링
+2호 압축기, 종류이다, 압축기
+압축기, 종류이다, 회전기기
+2호 압축기, 부품이다, 베어링
+비상 발전기</textarea>
+<div class="ctrl"><button class="bt primary" id="mgo">점검하고 그리기</button><button class="bt" id="mcsv">CSV로 내려받기</button><button class="bt" id="mai">AI에게 초안 부탁하는 글 복사</button></div>
+<div class="gbox"><svg id="g6" viewBox="0 0 640 360" role="img" aria-label="내가 적은 줄로 그린 그림"></svg></div>
+<div id="mres"></div>
+</div>
+<div class="bridge gen"><h4>만들 때 지키면 좋은 순서</h4>
+<p style="margin:0">① 질문부터 적는다 → ② 이미 있는 분류표나 표준을 찾아본다 → ③ 이름을 모아 같은 것끼리 합친다 → ④ 관계 이름은 두세 개로 시작한다 → ⑤ 줄을 적고 질문에 답이 나오는지 시험한다. 처음 만드는 사람을 위한 안내서로는 와인과 음식을 예로 든 Noy와 McGuinness의 글이 오래 읽혀 왔습니다<sup>[3]</sup>.</p></div>
+</section>
+
+<section id="outro" class="lv">
+<h2>아웃트로</h2>
+@robo:e14|작은 가게는 제 정답표가 이겼는데, 가게가 커지니 온톨로지가 훨씬 적게 적네요.
+@fly:e16|작을 땐 표로 충분해. 질문이 늘기 시작하면 그때 옮기면 돼.
+@asst:e01|손님께 두유라떼, 아메리카노, 캐모마일차를 권해 드렸어요. 왜 되는지도 설명할 수 있었고요!
+@doc:e01|그게 오늘의 전부입니다. 질문 하나, 짧은 줄 몇 개, 그리고 확인. 다음엔 여러분 분야의 질문을 들고 오세요.
+</section>
+</div>

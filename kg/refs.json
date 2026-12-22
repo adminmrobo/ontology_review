@@ -1,0 +1,166 @@
+[
+ {
+  "id": "gruber1993",
+  "type": "article-journal",
+  "title": "A translation approach to portable ontology specifications",
+  "author": [
+   {
+    "family": "Gruber",
+    "given": "Thomas R."
+   }
+  ],
+  "volume": "5",
+  "issue": "2",
+  "page": "199-220",
+  "URL": "https://tomgruber.org/writing/ontolingua-kaj-1993/",
+  "issued": {
+   "date-parts": [
+    [
+     1993
+    ]
+   ]
+  },
+  "container-title": "Knowledge Acquisition",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     23
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/gruber1993",
+   "role": "background",
+   "supports": [
+    "lab:concept/ontology"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": true,
+    "doi": false
+   },
+   "checkedBy": "저자 홈페이지의 서지 확인, 2026-12-23",
+   "checkedSource": "web"
+  }
+ },
+ {
+  "id": "owl2primer2012",
+  "type": "webpage",
+  "title": "OWL 2 Web Ontology Language Primer (Second Edition)",
+  "author": [
+   {
+    "family": "Hitzler",
+    "given": "Pascal"
+   },
+   {
+    "family": "Krötzsch",
+    "given": "Markus"
+   },
+   {
+    "family": "Parsia",
+    "given": "Bijan"
+   },
+   {
+    "family": "Patel-Schneider",
+    "given": "Peter F."
+   },
+   {
+    "family": "Rudolph",
+    "given": "Sebastian"
+   }
+  ],
+  "URL": "https://www.w3.org/TR/owl2-primer/",
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "W3C Recommendation, 11 December 2012",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     23
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/owl2primer2012",
+   "role": "background",
+   "supports": [
+    "lab:concept/open-world-assumption"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "W3C 문서 2장 확인, 2026-12-23",
+   "checkedSource": "web"
+  }
+ },
+ {
+  "id": "noy2001",
+  "type": "report",
+  "title": "Ontology Development 101: A Guide to Creating Your First Ontology",
+  "author": [
+   {
+    "family": "Noy",
+    "given": "Natalya F."
+   },
+   {
+    "family": "McGuinness",
+    "given": "Deborah L."
+   }
+  ],
+  "URL": "https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html",
+  "issued": {
+   "date-parts": [
+    [
+     2001
+    ]
+   ]
+  },
+  "container-title": "Stanford University",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     23
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/noy2001",
+   "role": "background",
+   "supports": [
+    "lab:concept/competency-question"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "container": true,
+    "pages": false,
+    "doi": false
+   },
+   "checkedBy": "Protégé 위키·스탠퍼드 원문 첫 부분 확인, 2026-12-23",
+   "checkedSource": "web"
+  }
+ }
+]

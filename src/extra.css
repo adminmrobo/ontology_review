@@ -1,0 +1,29 @@
+.spine.s5{grid-template-columns:repeat(5,1fr)}
+.cover .crew{left:auto;right:3%;bottom:3%}
+.cover .crew img{width:clamp(48px,9.5vw,112px)}
+.gbox{border:1px solid var(--rule);border-radius:10px;overflow-x:auto;background:#fff}
+.gbox svg{display:block;width:100%;min-width:560px;height:auto}
+.gbox text{font:14px "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;fill:var(--text)}
+.gbox .nd{cursor:pointer}
+.row1{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-bottom:1px dashed var(--rule);padding:7px 0}
+.row1 b{min-width:92px}.row1 .r{font-size:14px;flex:1 1 200px}
+.bt.good{background:var(--gfp-soft);border-color:var(--gfp);color:var(--gfp);font-weight:700}
+.bt.bad{background:var(--eye-soft);border-color:var(--eye);color:var(--eye);font-weight:700}
+.mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mlist button{font:inherit;text-align:left;border:1px solid var(--rule);border-left-width:6px;border-radius:10px;background:#fff;padding:8px 12px;cursor:pointer;color:var(--text)}
+.mlist button b{display:block}.mlist button span{font-size:13.5px}
+.mlist .y{border-left-color:var(--eye)}.mlist .y span{color:var(--eye)}
+.mlist .n{border-left-color:var(--gfp)}.mlist .n span{color:var(--gfp)}
+.mlist .u{border-left-color:var(--amber);border-style:dashed}.mlist .u span{color:var(--amber)}
+.mlist .on{outline:2px solid var(--info)}
+.kd{font-size:12.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--muted);color:var(--muted);white-space:nowrap}
+.kd.dot{border-style:dashed;border-color:var(--amber);color:var(--amber)}
+.tin{display:block;width:100%;font:inherit;border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin:4px 0 12px;background:#fff;color:var(--text)}
+.kpi b{overflow-wrap:normal}
+#p1sum{font-size:19px;line-height:36px}
+.mathq table{width:auto}
+@media (max-width:860px){.spine.s5{grid-template-columns:1fr 1fr}.mlist{grid-template-columns:1fr 1fr}}
+@media (max-width:460px){.mlist{grid-template-columns:1fr}.kpis.k3 #p1sum{font-size:14px}.kpis.k3 .kpi{padding:10px 8px}}
+@media (max-width:600px){.cover .frame{aspect-ratio:4/3}}
+.cover .crew img{border-radius:12px;border:2px solid #fff;box-shadow:0 1px 3px rgba(22,33,43,.35);background:#fff}
+.cast img{border-radius:12px}.mathq .who img,.duel .head img{border-radius:10px}
